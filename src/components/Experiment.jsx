@@ -1,52 +1,31 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useMediaQuery } from '../hooks';
 import { SceneBoundary } from './SingularityLab';
 
 const Scene = lazy(() => import('./Scene'));
-const chapters = [
-  {
-    title: 'Embrace the',
-    accent: 'complexity.',
-    label: '01 / ASK THE RIGHT QUESTIONS',
-    copy: 'Every meaningful system begins with a problem worth understanding.',
-  },
-  {
-    title: 'Break it',
-    accent: 'wide open.',
-    label: '02 / CHALLENGE THE ASSUMPTIONS',
-    copy: 'Pull the pieces apart. Find the patterns. Build something better.',
-  },
-  {
-    title: 'Make it',
-    accent: 'matter.',
-    label: '03 / CONNECT IDEAS TO IMPACT',
-    copy: 'Intelligence becomes useful when it changes what people can do.',
-  },
-];
 
-export default function Experiment({ accent, reducedMotion }) {
-  const root = useRef(null),
-    progress = useRef(0);
-  const [near, setNear] = useState(false),
-    [chapter, setChapter] = useState(0);
+export default function Experiment({ accent, reducedMotion, t }) {
+  const root = useRef(null);
+  const progress = useRef(0);
+  const [near, setNear] = useState(false);
+  const [chapter, setChapter] = useState(0);
   const [initialized, setInitialized] = useState(false);
   const mobile = useMediaQuery('(max-width: 767px)');
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         setNear(entry.isIntersecting);
         if (entry.isIntersecting) setInitialized(true);
       },
-      {
-        rootMargin: '250px',
-      },
+      { rootMargin: '250px' },
     );
     observer.observe(root.current);
     return () => observer.disconnect();
   }, []);
+
   useEffect(() => {
     if (reducedMotion || !initialized) return;
     const context = gsap.context(() => {
@@ -99,7 +78,7 @@ export default function Experiment({ accent, reducedMotion }) {
       id="experiment"
       className={`experiment ${reducedMotion ? 'experiment-static' : ''}`}
       ref={root}
-      aria-label="From complexity to impact, an interactive visual journey"
+      aria-label={t.experiment.topline}
       data-chapter={reducedMotion ? 2 : chapter}
     >
       <div className="sequence-sticky">
@@ -108,9 +87,9 @@ export default function Experiment({ accent, reducedMotion }) {
         </div>
         <div className="sequence-topline">
           <span className="mono">
-            <i /> THOUGHTS, IN MOTION
+            <i /> {t.experiment.topline}
           </span>
-          <span className="mono">SCROLL TO TRANSFORM ↓</span>
+          <span className="mono">{t.experiment.scrollCue}</span>
         </div>
         <div className="sequence-scene scene-loaded" aria-hidden="true">
           {near && !mobile && !reducedMotion ? (
@@ -142,9 +121,9 @@ export default function Experiment({ accent, reducedMotion }) {
           )}
         </div>
         <div className="sequence-copy">
-          {chapters.map((item, i) => (
+          {t.experiment.chapters.map((item, i) => (
             <div
-              key={item.title}
+              key={item.label}
               className={`sequence-chapter sequence-chapter-${i}`}
               aria-hidden={reducedMotion ? i !== 2 : i !== chapter}
             >
@@ -161,7 +140,7 @@ export default function Experiment({ accent, reducedMotion }) {
         <div className="sequence-bottom">
           <div className="sequence-navigation">
             <div className="sequence-chapters">
-              {['CURIOSITY', 'EXPLORATION', 'IMPACT'].map((label, i) => (
+              {t.experiment.steps.map((label, i) => (
                 <span key={label} className={(reducedMotion ? 2 : chapter) === i ? 'active' : ''}>
                   <b>0{i + 1}</b>
                   {label}
@@ -173,7 +152,7 @@ export default function Experiment({ accent, reducedMotion }) {
             </div>
           </div>
           <a href="#work" className="sequence-next">
-            See it in practice <ArrowDownRight size={20} />
+            {t.experiment.nextLink} <ArrowDownRight size={20} />
           </a>
         </div>
         <span className="sequence-crosshair crosshair-a" aria-hidden="true">

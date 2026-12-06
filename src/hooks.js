@@ -14,8 +14,8 @@ export function useMediaQuery(query) {
 
 export function useLocalTime() {
   const format = () =>
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kolkata',
+    new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Recife',
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,

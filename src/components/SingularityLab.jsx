@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Expand, Minimize2, RotateCcw, Sparkles } from 'lucide-react';
 const Scene = lazy(() => import('./Scene'));
+
 export class SceneBoundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -10,7 +11,8 @@ export class SceneBoundary extends Component {
     return this.state.failed ? null : this.props.children;
   }
 }
-export default function SingularityLab({ accent, mobile, reducedMotion, active }) {
+
+export default function SingularityLab({ accent, mobile, reducedMotion, active, t }) {
   const stage = useRef(null);
   const controls = useRef({
     down: false,
@@ -22,13 +24,14 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
     pitch: 0,
     pulse: 0,
   });
-  const [mount, setMount] = useState(false),
-    [ready, setReady] = useState(false),
-    [mode, setMode] = useState('solid');
-  const [exploded, setExploded] = useState(false),
-    [fullscreen, setFullscreen] = useState(false);
+  const [mount, setMount] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [mode, setMode] = useState('solid');
+  const [exploded, setExploded] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenAvailable] = useState(() => !!document.documentElement.requestFullscreen);
   const onReady = useCallback(() => setReady(true), []);
+
   useEffect(() => {
     let timer;
     const enter = () => {
@@ -43,11 +46,13 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
       clearTimeout(timer);
     };
   }, []);
+
   useEffect(() => {
     if (reducedMotion || mobile) return;
     const timer = setTimeout(() => setMount(true), 450);
     return () => clearTimeout(timer);
   }, [reducedMotion, mobile]);
+
   useEffect(() => {
     const onChange = () => {
       const full = document.fullscreenElement === stage.current;
@@ -65,6 +70,7 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
       window.removeEventListener('blur', release);
     };
   }, []);
+
   function pointerDown(event) {
     if (event.target.closest('button') || !mount || reducedMotion || event.button > 0) return;
     const input = controls.current;
@@ -76,11 +82,12 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
     event.currentTarget.setPointerCapture(event.pointerId);
     stage.current.classList.add('is-charging');
   }
+
   function pointerMove(event) {
     const input = controls.current;
     if (!input.down) return;
-    const dx = event.clientX - input.x,
-      dy = event.clientY - input.y;
+    const dx = event.clientX - input.x;
+    const dy = event.clientY - input.y;
     if (Math.abs(dx) + Math.abs(dy) > 2) input.dragged = true;
     input.yaw += dx * 0.008;
     input.pitch = Math.max(-1.2, Math.min(1.2, input.pitch + dy * 0.006));
@@ -88,6 +95,7 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
     input.y = event.clientY;
     if (input.dragged) stage.current.classList.remove('is-charging');
   }
+
   function release(event) {
     const input = controls.current;
     if (input.down && !input.dragged && performance.now() - input.start < 280)
@@ -97,6 +105,7 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
     if (event.currentTarget.hasPointerCapture(event.pointerId))
       event.currentTarget.releasePointerCapture(event.pointerId);
   }
+
   async function toggleFullscreen() {
     try {
       if (document.fullscreenElement) await document.exitFullscreen();
@@ -111,6 +120,7 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
       });
     }
   }
+
   return (
     <div
       ref={stage}
@@ -130,11 +140,11 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
         <div className="lab-reticle reticle-two" />
       </div>
       <div className="lab-fullscreen-heading">
-        <span className="mono">DHRUV SINGH / EXPERIMENT 001</span>
+        <span className="mono">{t.hero.labHeader}</span>
         <h2>
           Singularity<span> Lab.</span>
         </h2>
-        <p>A little curiosity goes a long way.</p>
+        <p>{t.hero.labSubtitle}</p>
       </div>
       <div className="hero-art" aria-hidden="true">
         <img
@@ -165,15 +175,15 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
         <div className="lab-interface">
           {!mount ? (
             <button className="lab-activate" onClick={() => setMount(true)}>
-              Interact in 3D <ArrowUpRight size={13} />
+              {t.hero.labInteract} <ArrowUpRight size={13} />
             </button>
           ) : (
             <>
               <div className="lab-modes" role="group" aria-label="Sculpture material">
                 {[
-                  ['solid', 'Chrome'],
-                  ['wire', 'Wireframe'],
-                  ['field', 'Particles'],
+                  ['solid', t.hero.labModes.solid],
+                  ['wire', t.hero.labModes.wire],
+                  ['field', t.hero.labModes.field],
                 ].map(([value, label], i) => (
                   <button key={value} onClick={() => setMode(value)} aria-pressed={mode === value}>
                     <span>0{i + 1}</span>
@@ -188,7 +198,7 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
                   onClick={() => setExploded(!exploded)}
                 >
                   <Sparkles size={13} />
-                  {exploded ? 'Reassemble' : 'Disassemble'}
+                  {exploded ? t.hero.labReassemble : t.hero.labExplode}
                 </button>
                 <button
                   aria-label="Reset sculpture rotation"
@@ -215,11 +225,7 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active }
               </div>
             </>
           )}
-          {mount && (
-            <span className="lab-hint">
-              DRAG TO ROTATE <i /> HOLD TO DISASSEMBLE
-            </span>
-          )}
+          {mount && <span className="lab-hint">{t.hero.labHint}</span>}
         </div>
       )}
       <div className="charge-indicator" aria-hidden="true">

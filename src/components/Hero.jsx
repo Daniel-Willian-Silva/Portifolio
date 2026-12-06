@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Code2, MoveUpRight } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, MoveUpRight } from 'lucide-react';
 import { Github, Linkedin } from './BrandIcons';
 import { profile } from '../data';
 import { useMediaQuery } from '../hooks';
@@ -8,14 +8,17 @@ import SingularityLab from './SingularityLab';
 import gsap from 'gsap';
 import StoryMode from './StoryMode';
 
-export default function Hero({ accent, reducedMotion }) {
+export default function Hero({ accent, reducedMotion, t }) {
   const container = useRef(null);
   const isMobile = useMediaQuery('(max-width: 767px)');
   const [visible, setVisible] = useState(true);
   const [entering, setEntering] = useState(false);
-  const [storyOpen, setStoryOpen] = useState(() => new URLSearchParams(window.location.search).get('story') === '1');
-  const portal = useRef(null),
-    entrance = useRef(null);
+  const [storyOpen, setStoryOpen] = useState(
+    () => new URLSearchParams(window.location.search).get('story') === '1',
+  );
+  const portal = useRef(null);
+  const entrance = useRef(null);
+
   useEffect(
     () => () => {
       entrance.current?.kill();
@@ -23,6 +26,7 @@ export default function Hero({ accent, reducedMotion }) {
     },
     [],
   );
+
   function enterWorkspace() {
     if (entering) return;
     const arrive = () => {
@@ -60,6 +64,7 @@ export default function Hero({ accent, reducedMotion }) {
       .to(portal.current, { opacity: 0, duration: 0.45 }, 1.25)
       .set(portal.current, { visibility: 'hidden' });
   }
+
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
       rootMargin: '100px',
@@ -67,6 +72,7 @@ export default function Hero({ accent, reducedMotion }) {
     observer.observe(container.current);
     return () => observer.disconnect();
   }, []);
+
   return (
     <section id="home" className="hero" ref={container} aria-labelledby="hero-title">
       <div className="cinematic-backdrop" aria-hidden="true">
@@ -78,13 +84,12 @@ export default function Hero({ accent, reducedMotion }) {
         <div className="perspective-floor" />
         <div className="lens-flare flare-one" />
         <div className="lens-flare flare-two" />
-
       </div>
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-topline hero-reveal">
-        <span className="mono">INDEPENDENT MIND. ENGINEER AT HEART.</span>
+        <span className="mono">{t.hero.topline}</span>
         <span className="availability">
-          <i /> OPEN TO OPPORTUNITIES
+          <i /> {t.hero.availability}
         </span>
       </div>
       <SingularityLab
@@ -92,15 +97,16 @@ export default function Hero({ accent, reducedMotion }) {
         mobile={isMobile}
         reducedMotion={reducedMotion}
         active={visible}
+        t={t}
       />
       <div className="hero-content">
         <div className="hero-role hero-reveal">
-          <span className="tiny-star">✳</span> AI/ML ENGINEER & FULL-STACK DEVELOPER
+          <span className="tiny-star">✳</span> {t.hero.role}
         </div>
-        <h1 id="hero-title" className="hero-title" aria-label="Dhruv Singh">
+        <h1 id="hero-title" className="hero-title" aria-label={profile.name}>
           <span className="hero-title-line" aria-hidden="true">
             <span>
-              {'DHRUV'.split('').map((letter, i) => (
+              {profile.firstName.split('').map((letter, i) => (
                 <span className="hero-letter" key={i}>
                   {letter}
                 </span>
@@ -109,7 +115,7 @@ export default function Hero({ accent, reducedMotion }) {
           </span>
           <span className="hero-title-line" aria-hidden="true">
             <span className="surname">
-              {'SINGH'.split('').map((letter, i) => (
+              {profile.lastName.split('').map((letter, i) => (
                 <span className="hero-letter" key={i}>
                   {letter}
                 </span>
@@ -121,9 +127,9 @@ export default function Hero({ accent, reducedMotion }) {
         <div className="hero-description hero-reveal">
           <span className="small-rule" />
           <p>
-            I turn complex problems into
+            {t.hero.descriptionTop}
             <br />
-            <span>things that work beautifully.</span>
+            <span>{t.hero.descriptionBottom}</span>
           </p>
         </div>
         <div className="hero-buttons hero-reveal">
@@ -133,11 +139,11 @@ export default function Hero({ accent, reducedMotion }) {
             onClick={enterWorkspace}
             disabled={entering}
           >
-            {entering ? 'Entering…' : 'Enter the workspace'}{' '}
+            {entering ? t.hero.entering : t.hero.enterWorkspace}{' '}
             <ArrowUpRight size={19} aria-hidden="true" />
           </Magnetic>
           <Magnetic className="button button-quiet" href="#contact">
-            Let’s talk <MoveUpRight size={16} aria-hidden="true" />
+            {t.hero.letsTalk} <MoveUpRight size={16} aria-hidden="true" />
           </Magnetic>
         </div>
         <button
@@ -145,13 +151,13 @@ export default function Hero({ accent, reducedMotion }) {
           aria-haspopup="dialog"
           onClick={() => setStoryOpen(true)}
         >
-          <span aria-hidden="true">▷</span> Enter Story Mode{' '}
-          <span className="story-trigger-time">70 SEC · TWO PATHS</span>
+          <span aria-hidden="true">▷</span> {t.hero.storyTrigger}{' '}
+          <span className="story-trigger-time">DW · STORY</span>
         </button>
       </div>
       <div className="hero-bottom hero-reveal">
         <div className="hero-edition mono">
-          <span>SELECTED PORTFOLIO</span>
+          <span>{t.hero.selectedPortfolio}</span>
           <span>© 2026</span>
         </div>
         <div className="hero-socials">
@@ -161,8 +167,8 @@ export default function Hero({ accent, reducedMotion }) {
           <ExternalLink href={profile.linkedin} aria-label="LinkedIn">
             <Linkedin size={17} />
           </ExternalLink>
-          <ExternalLink href={profile.leetcode} aria-label="LeetCode">
-            <Code2 size={19} />
+          <ExternalLink href={profile.whatsapp} aria-label="WhatsApp">
+            <MessageCircle size={18} />
           </ExternalLink>
         </div>
       </div>
@@ -170,13 +176,14 @@ export default function Hero({ accent, reducedMotion }) {
         <span />
         <span />
         <span />
-        <p>ENTER THE WORKSPACE</p>
+        <p>{t.hero.enterWorkspace.toUpperCase()}</p>
       </div>
       {storyOpen && (
         <StoryMode
           accent={accent}
           reducedMotion={reducedMotion}
           onClose={() => setStoryOpen(false)}
+          t={t}
         />
       )}
     </section>

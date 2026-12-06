@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Github } from './BrandIcons';
 import ProjectArt from './ProjectArt';
 import { ExternalLink } from './UI';
 
-export default function ProjectDetail({ project, onClose }) {
+export default function ProjectDetail({ project, onClose, t }) {
   const dialog = useRef(null);
+  const copy = t.projects.items[project.id];
+
   useEffect(() => {
     const element = dialog.current;
     const previousFocus = document.activeElement;
@@ -19,6 +21,7 @@ export default function ProjectDetail({ project, onClose }) {
       previousFocus?.focus({ preventScroll: true });
     };
   }, []);
+
   return (
     <dialog
       ref={dialog}
@@ -32,10 +35,10 @@ export default function ProjectDetail({ project, onClose }) {
     >
       <div className="dialog-content">
         <div className="dialog-top">
-          <span className="mono">PROJECT {project.number} / A CLOSER LOOK</span>
+          <span className="mono">PROJECT {project.number}</span>
           <button
             className="dialog-close"
-            aria-label="Close case study"
+            aria-label="Close"
             onClick={onClose}
             autoFocus
           >
@@ -43,18 +46,16 @@ export default function ProjectDetail({ project, onClose }) {
           </button>
         </div>
         <div className="dialog-heading">
-          <span className="mono">
-            {project.category} · {project.date}
-          </span>
+          <span className="mono">{copy.category}</span>
           <h2 id="detail-title">
             {project.name}
             <span>.</span>
           </h2>
-          <p>{project.fullName}</p>
+          <p>{copy.fullName}</p>
         </div>
         <ProjectArt id={project.id} />
         <div className="dialog-metrics">
-          {project.metrics.map((metric) => (
+          {copy.metrics.map((metric) => (
             <div key={metric.label}>
               <strong>{metric.value}</strong>
               <span>{metric.label}</span>
@@ -63,15 +64,15 @@ export default function ProjectDetail({ project, onClose }) {
         </div>
         <div className="case-study-text">
           {[
-            ['The challenge', project.challenge],
-            ['The approach', project.approach],
-            ['The outcome', project.outcome],
-          ].map(([heading, copy], i) => (
-            <div key={heading}>
-              <span className="mono">0{i + 1}</span>
+            ['01', copy.challenge],
+            ['02', copy.approach],
+            ['03', copy.outcome],
+          ].map(([num, text], i) => (
+            <div key={num}>
+              <span className="mono">{num}</span>
               <div>
-                <h3>{heading}</h3>
-                <p>{copy}</p>
+                <h3>{['Desafio / Objetivo', 'Abordagem', 'Resultado'][i]}</h3>
+                <p>{text}</p>
               </div>
             </div>
           ))}
@@ -82,19 +83,11 @@ export default function ProjectDetail({ project, onClose }) {
           ))}
         </div>
         <div className="dialog-actions">
-          <ExternalLink className="button button-primary" href={project.demo}>
-            {project.demoLabel || 'Explore live demo'}
-            <ArrowUpRight size={18} />
-          </ExternalLink>
-          <ExternalLink className="button button-outline" href={project.github}>
+          <ExternalLink className="button button-primary" href={project.github}>
             <Github size={17} />
-            View source
+            {t.projects.githubLabel}
           </ExternalLink>
         </div>
-        <p className="dialog-note">
-          Project figures are from my résumé and repository documentation. Visual previews are
-          illustrative interface studies.
-        </p>
       </div>
     </dialog>
   );

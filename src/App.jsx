@@ -10,25 +10,40 @@ import Experiment from './components/Experiment';
 import Projects from './components/Projects';
 import Timeline from './components/Timeline';
 import Skills from './components/Skills';
+import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import Cursor from './components/Cursor';
 import Loader from './components/Loader';
+import ResumeModal from './components/ResumeModal';
 import { useMediaQuery } from './hooks';
+import { getTranslation, LANGUAGES } from './i18n';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const root = useRef(null);
   const [loaded, setLoaded] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [accent, setAccent] = useState(() => {
     try {
-      return localStorage.getItem('dhruv-theme') === 'orange' ? 'orange' : 'silver';
+      return localStorage.getItem('daniel-theme') === 'orange' ? 'orange' : 'silver';
     } catch {
       return 'silver';
     }
   });
+  const [lang, setLang] = useState(() => {
+    try {
+      const saved = localStorage.getItem('daniel-lang');
+      return LANGUAGES.some((l) => l.code === saved) ? saved : 'pt-BR';
+    } catch {
+      return 'pt-BR';
+    }
+  });
+
+  const t = getTranslation(lang);
   const finishLoading = useCallback(() => setLoaded(true), []);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -41,15 +56,26 @@ export default function App() {
       .forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
     document.documentElement.dataset.theme = accent;
     try {
-      localStorage.setItem('dhruv-theme', accent);
+      localStorage.setItem('daniel-theme', accent);
     } catch {
       /* Storage can be disabled in private browsers. */
     }
   }, [accent]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t.metaTitle;
+    try {
+      localStorage.setItem('daniel-lang', lang);
+    } catch {
+      /* Storage can be disabled in private browsers. */
+    }
+  }, [lang, t.metaTitle]);
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -93,8 +119,7 @@ export default function App() {
         )
         .from('.hero-reveal', { y: 22, opacity: 0, duration: 0.9, stagger: 0.08 }, 0.3)
         .from('.scene-stage', { opacity: 0, scale: 0.85, duration: 1.8 }, 0.15);
-      // Only animate elements as they approach the viewport. This avoids
-      // measuring every offscreen project card during the initial render.
+
       root.current.classList.add('motion-ready');
       revealObserver = new IntersectionObserver(
         (entries) => {
@@ -107,17 +132,6 @@ export default function App() {
                 { y: 30, opacity: 0 },
                 { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out' },
               );
-              target.querySelectorAll('[data-count]').forEach((element) => {
-                const counter = { value: 0 };
-                gsap.to(counter, {
-                  value: Number(element.dataset.count),
-                  duration: 1.5,
-                  ease: 'power2.out',
-                  onUpdate: () => {
-                    element.textContent = Math.round(counter.value).toLocaleString('en-US');
-                  },
-                });
-              });
             });
             revealObserver.unobserve(target);
           });
@@ -151,23 +165,31 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <div ref={root} className="portfolio">
           <a className="skip-link" href="#main">
-            Skip to content
+            {t.skipToContent}
           </a>
           <Navbar
             accent={accent}
             onAccentChange={() => setAccent((value) => (value === 'silver' ? 'orange' : 'silver'))}
+            lang={lang}
+            onLangChange={setLang}
+            onOpenResume={() => setResumeOpen(true)}
+            t={t}
           />
           <main id="main">
-            <Hero accent={accent} reducedMotion={reducedMotion} />
-            <About />
-            <Experiment accent={accent} reducedMotion={reducedMotion} />
-            <Projects />
-            <Timeline />
-            <Skills />
+            <Hero accent={accent} reducedMotion={reducedMotion} t={t} />
+            <About t={t} />
+            <Experiment accent={accent} reducedMotion={reducedMotion} t={t} />
+            <Projects t={t} />
+            <Timeline t={t} onOpenResume={() => setResumeOpen(true)} />
+            <Skills t={t} />
+            <Certificates t={t} />
           </main>
-          <Contact />
+          <Contact t={t} onOpenResume={() => setResumeOpen(true)} />
           <Cursor disabled={reducedMotion} />
-          {!loaded && <Loader onComplete={finishLoading} reducedMotion={reducedMotion} />}
+          <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} t={t} />
+          {!loaded && (
+            <Loader onComplete={finishLoading} reducedMotion={reducedMotion} text={t.loader} />
+          )}
         </div>
       </MotionConfig>
     </LazyMotion>

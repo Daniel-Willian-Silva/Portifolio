@@ -1,20 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownToLine, ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpRight, FileText, Globe, Menu, X } from 'lucide-react';
 import { profile } from '../data';
+import { LANGUAGES } from '../i18n';
 import { Magnetic } from './UI';
 import Monogram from './Monogram';
 
-const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#about', label: 'About' },
-  { href: '#journey', label: 'Journey' },
-  { href: '#contact', label: 'Contact' },
-];
-
-export default function Navbar({ accent, onAccentChange }) {
+export default function Navbar({ accent, onAccentChange, lang, onLangChange, onOpenResume, t }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   const menuButton = useRef(null);
+
+  const links = [
+    { href: '#work', label: t.nav.work },
+    { href: '#about', label: t.nav.about },
+    { href: '#journey', label: t.nav.journey },
+    { href: '#certificates', label: t.nav.certificates },
+    { href: '#contact', label: t.nav.contact },
+  ];
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -27,6 +30,7 @@ export default function Navbar({ accent, onAccentChange }) {
     document.querySelectorAll('section[id], footer[id]').forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+
   useEffect(() => {
     if (!open) return;
     const close = (event) => {
@@ -44,14 +48,17 @@ export default function Navbar({ accent, onAccentChange }) {
       <a
         className="wordmark"
         href="#home"
-        aria-label="Dhruv Singh, back to top"
+        aria-label={`${profile.name}, ${t.contact.backToTop}`}
         onClick={() => setOpen(false)}
       >
-        <span className="brand-emblem"><Monogram /></span>
+        <span className="brand-emblem">
+          <Monogram />
+        </span>
         <span className="wordmark-name">
-          DHRUV SINGH<span>ENGINEER & DEVELOPER</span>
+          DANIEL WILLIAM<span>FULL STACK DEVELOPER</span>
         </span>
       </a>
+
       <nav className="desktop-nav" aria-label="Main navigation">
         {links.map((link) => (
           <a
@@ -65,25 +72,43 @@ export default function Navbar({ accent, onAccentChange }) {
           </a>
         ))}
       </nav>
+
       <div className="nav-actions">
+        <label className="lang-picker" aria-label={t.nav.languageLabel}>
+          <Globe size={13} aria-hidden="true" />
+          <select
+            value={lang}
+            onChange={(event) => onLangChange(event.target.value)}
+            aria-label={t.nav.languageLabel}
+          >
+            {LANGUAGES.map((item) => (
+              <option key={item.code} value={item.code}>
+                {item.short}
+              </option>
+            ))}
+          </select>
+        </label>
+
         <button
           className="theme-switch"
           onClick={onAccentChange}
           role="switch"
           aria-checked={accent === 'orange'}
-          aria-label="Orange and black theme"
-          title={`Switch to ${accent === 'orange' ? 'charcoal and silver' : 'orange and black'} theme`}
+          aria-label={t.nav.themeLabel}
+          title={accent === 'orange' ? t.nav.themeSilver : t.nav.themeOrange}
         >
           <span className="theme-switch-label" aria-hidden="true">
-            {accent === 'orange' ? 'Orange' : 'Silver'}
+            {accent === 'orange' ? t.nav.themeOrange : t.nav.themeSilver}
           </span>
           <span className="theme-switch-track" aria-hidden="true">
             <span className="theme-switch-thumb" />
           </span>
         </button>
-        <Magnetic className="resume-link" href={profile.resume} download>
-          Résumé <ArrowDownToLine size={14} aria-hidden="true" />
+
+        <Magnetic as="button" type="button" className="resume-link" onClick={onOpenResume}>
+          {t.nav.resume} <FileText size={14} aria-hidden="true" />
         </Magnetic>
+
         <button
           ref={menuButton}
           className="menu-toggle"
@@ -95,6 +120,7 @@ export default function Navbar({ accent, onAccentChange }) {
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
+
       {open && (
         <nav className="mobile-nav" id="mobile-menu" aria-label="Mobile navigation">
           {links.map((link, i) => (
@@ -104,8 +130,38 @@ export default function Navbar({ accent, onAccentChange }) {
               <ArrowUpRight />
             </a>
           ))}
-          <a className="mobile-resume" href={profile.resume} download>
-            Download résumé <ArrowDownToLine size={20} />
+          <div className="mobile-lang-row">
+            <span className="mono">{t.nav.languageLabel}</span>
+            <div className="mobile-lang-buttons">
+              {LANGUAGES.map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  className={lang === item.code ? 'is-active' : ''}
+                  onClick={() => onLangChange(item.code)}
+                >
+                  {item.short}
+                </button>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            className="mobile-resume"
+            onClick={() => {
+              setOpen(false);
+              onOpenResume();
+            }}
+          >
+            {t.nav.viewResume} <FileText size={18} />
+          </button>
+          <a
+            className="mobile-resume"
+            href={profile.resume}
+            download={profile.resumeFilename}
+            onClick={() => setOpen(false)}
+          >
+            {t.nav.downloadResume} <ArrowDownToLine size={18} />
           </a>
         </nav>
       )}

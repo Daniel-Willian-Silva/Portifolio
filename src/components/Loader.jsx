@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
-export default function Loader({ onComplete, reducedMotion }) {
+export default function Loader({ onComplete, reducedMotion, text = 'ORGANIZANDO IDEIAS E SOLUÇÕES' }) {
   const ref = useRef(null);
   const [progress, setProgress] = useState(20);
   useEffect(() => {
@@ -29,10 +29,10 @@ export default function Loader({ onComplete, reducedMotion }) {
   return (
     <div className="loader" ref={ref} aria-hidden="true">
       <span className="loader-logo">
-        d<span>.</span>
+        dw<span>.</span>
       </span>
       <div className="loader-bottom">
-        <span className="mono">ASSEMBLING A LITTLE PERSPECTIVE</span>
+        <span className="mono">{text}</span>
         <span className="mono">{progress.toString().padStart(3, '0')}%</span>
       </div>
       <div className="loader-line">

@@ -5,46 +5,7 @@ import { profile, projects } from '../data';
 import '../story.css';
 
 const StoryScene = lazy(() => import('./StoryScene'));
-const chapters = {
-  origin: {
-    label: '01 / THE SPARK',
-    title: 'Every idea starts with a signal.',
-    copy: 'Inside the mind of Dhruv Singh. A journey from curiosity to intelligence—and from intelligence to things you can use.',
-    duration: 12,
-  },
-  choice: {
-    label: '02 / THE CROSSROADS',
-    title: 'Follow your curiosity.',
-    copy: 'One mind. Two ways of seeing the world. Choose where this story takes you.',
-  },
-  city: {
-    label: 'SYSTEMS / CONNECTED',
-    title: 'Give complexity a place.',
-    copy: 'Seat Allocation System connects people, workspaces, and projects. Next.js, FastAPI, PostgreSQL, and an AI-assisted query layer.',
-    duration: 16,
-    project: 0,
-  },
-  vision: {
-    label: 'INTELLIGENCE / IN MOTION',
-    title: 'Teach machines to see.',
-    copy: 'Traffic Vision turns moving vehicles into detections and counts with YOLOv8 and OpenCV. Patterns emerge from the noise.',
-    duration: 16,
-    project: 1,
-  },
-  workspace: {
-    label: 'ENGINEERING / IN FLOW',
-    title: 'Turn intent into progress.',
-    copy: 'Taskflow brings tasks, boards, and teams into a shared workspace. React meets Node.js, Express, and MongoDB.',
-    duration: 16,
-    project: 2,
-  },
-  finale: {
-    label: 'THE NEXT CHAPTER / UNWRITTEN',
-    title: 'Let’s build what comes next.',
-    copy: 'Intelligence. Engineering. A little imagination. The next idea could be yours.',
-    duration: 10,
-  },
-};
+
 class SceneBoundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -60,23 +21,74 @@ class SceneBoundary extends Component {
     );
   }
 }
-export default function StoryMode({ accent, reducedMotion, onClose }) {
+
+export default function StoryMode({ accent, reducedMotion, onClose, t }) {
   const dialog = useRef(null);
   const [route, setRoute] = useState(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hidden, setHidden] = useState(document.hidden);
   const [elapsed, setElapsed] = useState(0);
+
+  const chapters = {
+    origin: {
+      label: '01 / OLINDA · PE',
+      title: t.story.originTitle,
+      copy: t.story.originCopy,
+      duration: 12,
+    },
+    choice: {
+      label: '02 / CAMINHOS',
+      title: t.story.choiceTitle,
+      copy: t.story.choiceCopy,
+    },
+    humanizy: {
+      label: '01 / HUMANIZY MED',
+      title: projects[0].name,
+      copy: t.projects.items.humanizy.description,
+      duration: 14,
+      project: 0,
+    },
+    notecore: {
+      label: '02 / NOTE CORE',
+      title: projects[1].name,
+      copy: t.projects.items.notecore.description,
+      duration: 14,
+      project: 1,
+    },
+    alfabetiza: {
+      label: '03 / ALFABETIZA IA',
+      title: projects[2].name,
+      copy: t.projects.items.alfabetiza.description,
+      duration: 14,
+      project: 2,
+    },
+    whatsapp: {
+      label: '04 / CHATBOT WHATSAPP',
+      title: projects[3].name,
+      copy: t.projects.items['whatsapp-bot'].description,
+      duration: 14,
+      project: 3,
+    },
+    finale: {
+      label: 'DANIEL WILLIAM',
+      title: t.story.finaleTitle,
+      copy: t.story.finaleCopy,
+      duration: 10,
+    },
+  };
+
   const sequence =
-    route === 'intelligence'
-      ? ['origin', 'choice', 'vision', 'city', 'workspace', 'finale']
-      : ['origin', 'choice', 'city', 'workspace', 'vision', 'finale'];
-  const scene = sequence[index],
-    chapter = chapters[scene];
+    route === 'automation'
+      ? ['origin', 'choice', 'whatsapp', 'humanizy', 'notecore', 'finale']
+      : ['origin', 'choice', 'humanizy', 'notecore', 'alfabetiza', 'finale'];
+  const scene = sequence[index];
+  const chapter = chapters[scene];
   const active = !paused && !hidden && !reducedMotion && scene !== 'choice' && scene !== 'finale';
+
   useEffect(() => {
-    const element = dialog.current,
-      previous = document.activeElement;
+    const element = dialog.current;
+    const previous = document.activeElement;
     element.showModal();
     document.documentElement.classList.add('modal-open');
     window.dispatchEvent(new CustomEvent('portfolio:modal', { detail: true }));
@@ -90,26 +102,30 @@ export default function StoryMode({ accent, reducedMotion, onClose }) {
       previous?.focus({ preventScroll: true });
     };
   }, []);
+
   useEffect(() => {
     setElapsed(0);
   }, [index, route]);
+
   useEffect(() => {
     if (!active) return;
     let last = performance.now();
     const timer = setInterval(() => {
-      const now = performance.now(),
-        delta = Math.min((now - last) / 1000, 0.3);
+      const now = performance.now();
+      const delta = Math.min((now - last) / 1000, 0.3);
       last = now;
       setElapsed((value) => value + delta);
     }, 100);
     return () => clearInterval(timer);
   }, [active, index]);
+
   useEffect(() => {
     if (active && elapsed >= chapter.duration) {
       setElapsed(0);
       setIndex((value) => Math.min(value + 1, 5));
     }
   }, [active, elapsed, chapter.duration]);
+
   function contact() {
     onClose();
     requestAnimationFrame(() => {
@@ -117,6 +133,7 @@ export default function StoryMode({ accent, reducedMotion, onClose }) {
       document.querySelector('#contact a[href^="mailto:"]')?.focus({ preventScroll: true });
     });
   }
+
   return createPortal(
     <dialog
       className="story-dialog"
@@ -145,7 +162,8 @@ export default function StoryMode({ accent, reducedMotion, onClose }) {
         <div className="story-vignette" aria-hidden="true" />
         <header className="story-header">
           <span>
-            DS / INSIDE A DEVELOPER’S MIND<small>AN INTERACTIVE SHORT FILM</small>
+            {t.story.header}
+            <small>{t.story.sub}</small>
           </span>
           <button onClick={onClose} aria-label="Close Story Mode" autoFocus>
             <X size={22} />
@@ -159,27 +177,27 @@ export default function StoryMode({ accent, reducedMotion, onClose }) {
             <div className="story-paths">
               <button
                 onClick={() => {
-                  setRoute('intelligence');
+                  setRoute('web');
                   setIndex(2);
                 }}
               >
-                <span>01 / PERCEPTION</span>
+                <span>{t.story.path1Label}</span>
                 <strong>
-                  Explore intelligence <ArrowRight size={20} />
+                  {t.story.path1Title} <ArrowRight size={20} />
                 </strong>
-                <small>Vision → Systems → Software</small>
+                <small>{t.story.path1Sub}</small>
               </button>
               <button
                 onClick={() => {
-                  setRoute('engineering');
+                  setRoute('automation');
                   setIndex(2);
                 }}
               >
-                <span>02 / CREATION</span>
+                <span>{t.story.path2Label}</span>
                 <strong>
-                  Explore engineering <ArrowRight size={20} />
+                  {t.story.path2Title} <ArrowRight size={20} />
                 </strong>
-                <small>Systems → Software → Vision</small>
+                <small>{t.story.path2Sub}</small>
               </button>
             </div>
           )}
@@ -190,17 +208,16 @@ export default function StoryMode({ accent, reducedMotion, onClose }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Explore {projects[chapter.project].name} <ArrowRight size={16} />
-              <span className="sr-only"> (opens in a new tab)</span>
+              {projects[chapter.project].name} <ArrowRight size={16} />
             </a>
           )}
           {scene === 'finale' && (
             <div className="story-final-actions">
               <button onClick={contact}>
-                Start a conversation <ArrowRight size={18} />
+                {t.story.contactBtn} <ArrowRight size={18} />
               </button>
               <a href={profile.github} target="_blank" rel="noopener noreferrer">
-                Explore my GitHub<span className="sr-only"> (opens in a new tab)</span>
+                {t.story.githubBtn}
               </a>
               <button
                 onClick={() => {
@@ -209,7 +226,7 @@ export default function StoryMode({ accent, reducedMotion, onClose }) {
                   setPaused(false);
                 }}
               >
-                Replay film
+                {t.story.replayBtn}
               </button>
             </div>
           )}
@@ -227,13 +244,7 @@ export default function StoryMode({ accent, reducedMotion, onClose }) {
             ))}
           </div>
           <div className="story-control-row">
-            <span className="story-route">
-              {reducedMotion
-                ? 'MANUAL · REDUCED MOTION'
-                : route
-                  ? `${route.toUpperCase()} ROUTE`
-                  : '70 SECONDS · SOUNDLESS'}
-            </span>
+            <span className="story-route">DW · PORTFOLIO STORY</span>
             <div>
               <button
                 onClick={() => setIndex((value) => Math.max(0, value - 1))}
@@ -245,7 +256,7 @@ export default function StoryMode({ accent, reducedMotion, onClose }) {
               {!reducedMotion && (
                 <button
                   onClick={() => setPaused((value) => !value)}
-                  aria-label={paused ? 'Play film' : 'Pause film'}
+                  aria-label={paused ? 'Play' : 'Pause'}
                   aria-pressed={paused}
                 >
                   {paused ? <Play size={18} /> : <Pause size={18} />}
@@ -254,11 +265,6 @@ export default function StoryMode({ accent, reducedMotion, onClose }) {
               {scene !== 'choice' && scene !== 'finale' && (
                 <button onClick={() => setIndex((value) => value + 1)} aria-label="Next chapter">
                   <ArrowRight size={20} />
-                </button>
-              )}
-              {scene !== 'finale' && (
-                <button className="story-skip" onClick={() => setIndex(5)}>
-                  Skip to finale
                 </button>
               )}
             </div>
