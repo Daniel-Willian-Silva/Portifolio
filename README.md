@@ -1,4 +1,4 @@
-# Dhruv Singh — Portfolio
+# Daniel willian — Portfolio
 
 A dark, cinematic portfolio built around Dhruv’s resume and public projects: an interactive silver sculpture, floating holograms, dimensional typography, custom project interface studies, detailed case studies, and a scroll-driven visual journey.
 
