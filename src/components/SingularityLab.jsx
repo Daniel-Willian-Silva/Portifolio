@@ -7,12 +7,15 @@ export class SceneBoundary extends Component {
   static getDerivedStateFromError() {
     return { failed: true };
   }
+  componentDidCatch() {
+    this.props.onError?.();
+  }
   render() {
     return this.state.failed ? null : this.props.children;
   }
 }
 
-export default function SingularityLab({ accent, mobile, reducedMotion, active, t }) {
+export default function SingularityLab({ accent, mobile, reducedMotion, active, onSceneReady, t }) {
   const stage = useRef(null);
   const controls = useRef({
     down: false,
@@ -24,13 +27,24 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active, 
     pitch: 0,
     pulse: 0,
   });
-  const [mount, setMount] = useState(false);
+  const [mount, setMount] = useState(() => !reducedMotion && !mobile);
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState('solid');
   const [exploded, setExploded] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenAvailable] = useState(() => !!document.documentElement.requestFullscreen);
-  const onReady = useCallback(() => setReady(true), []);
+  const sceneReadySent = useRef(false);
+
+  const notifySceneReady = useCallback(() => {
+    if (sceneReadySent.current) return;
+    sceneReadySent.current = true;
+    onSceneReady?.();
+  }, [onSceneReady]);
+
+  const onReady = useCallback(() => {
+    setReady(true);
+    notifySceneReady();
+  }, [notifySceneReady]);
 
   useEffect(() => {
     let timer;
@@ -47,11 +61,14 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active, 
     };
   }, []);
 
+  // Monta a cena 3D logo no carregamento inicial (desktop) ou libera o splash imediatamente no mobile/movimento reduzido
   useEffect(() => {
-    if (reducedMotion || mobile) return;
-    const timer = setTimeout(() => setMount(true), 450);
-    return () => clearTimeout(timer);
-  }, [reducedMotion, mobile]);
+    if (reducedMotion || mobile) {
+      notifySceneReady();
+      return;
+    }
+    setMount(true);
+  }, [reducedMotion, mobile, notifySceneReady]);
 
   useEffect(() => {
     const onChange = () => {
@@ -156,7 +173,7 @@ export default function SingularityLab({ accent, mobile, reducedMotion, active, 
           fetchPriority="high"
         />
         {mount && !reducedMotion && (
-          <SceneBoundary>
+          <SceneBoundary onError={notifySceneReady}>
             <Suspense fallback={null}>
               <Scene
                 accent={accent}

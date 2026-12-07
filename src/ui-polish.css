@@ -1658,3 +1658,24 @@
     display: none !important;
   }
 }
+
+/* Mantém a página travada atrás da tela preta inicial ("dw.") até o carregamento concluir */
+html.site-loading,
+html.site-loading body {
+  overflow: hidden;
+  height: 100svh;
+}
+
+.portfolio.is-site-loading {
+  pointer-events: none;
+}
+
+.loader {
+  pointer-events: all;
+}
+
+/* Desativa o ruído SVG fixo em tela cheia que causava queda de FPS durante a rolagem */
+body::after {
+  display: none;
+}
+

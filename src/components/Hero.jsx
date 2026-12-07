@@ -8,7 +8,7 @@ import SingularityLab from './SingularityLab';
 import gsap from 'gsap';
 import StoryMode from './StoryMode';
 
-export default function Hero({ accent, reducedMotion, t }) {
+export default function Hero({ accent, reducedMotion, onSceneReady, t }) {
   const container = useRef(null);
   const isMobile = useMediaQuery('(max-width: 767px)');
   const [visible, setVisible] = useState(true);
@@ -97,6 +97,7 @@ export default function Hero({ accent, reducedMotion, t }) {
         mobile={isMobile}
         reducedMotion={reducedMotion}
         active={visible}
+        onSceneReady={onSceneReady}
         t={t}
       />
       <div className="hero-content">

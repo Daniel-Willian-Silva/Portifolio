@@ -22,7 +22,7 @@ function Universe({ scene, accent, playing, reducedMotion }) {
     ctx.font = 'bold 84px Arial';
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
-    ctx.fillText('DHRUV SINGH', 350, 88);
+    ctx.fillText('DANIEL WILLIAM', 350, 88);
     const pixels = ctx.getImageData(0, 0, 700, 120).data,
       positions = [];
     for (let y = 0; y < 120; y += 3)
@@ -61,11 +61,11 @@ function Universe({ scene, accent, playing, reducedMotion }) {
     }
     const t = time.current;
     const target =
-      scene === 'city'
+      scene === 'humanizy'
         ? [9, 7, 13]
-        : scene === 'vision'
+        : scene === 'alfabetiza'
           ? [0, 1, 13]
-          : scene === 'workspace'
+          : scene === 'notecore' || scene === 'whatsapp'
             ? [3, 2, 13]
             : [0, 1, scene === 'finale' ? 16 : 13];
     const factor = playing ? 1 - Math.exp(-delta * 1.8) : 1;
@@ -159,7 +159,7 @@ function Universe({ scene, accent, playing, reducedMotion }) {
             </mesh>
           </group>
         )}
-        {scene === 'city' && (
+        {scene === 'humanizy' && (
           <group position={[0, -2, 0]}>
             <gridHelper args={[24, 24, glow, '#27303c']} />
             {Array.from({ length: 49 }, (_, i) => {
@@ -186,7 +186,7 @@ function Universe({ scene, accent, playing, reducedMotion }) {
             })}
           </group>
         )}
-        {scene === 'vision' && (
+        {scene === 'alfabetiza' && (
           <group>
             {Array.from({ length: 15 }, (_, i) => (
               <mesh key={i} position={[0, 0, 6 - i * 3]} rotation={[0, 0, Math.PI / 4 + i * 0.03]}>
@@ -210,7 +210,7 @@ function Universe({ scene, accent, playing, reducedMotion }) {
             ))}
           </group>
         )}
-        {scene === 'workspace' && (
+        {(scene === 'notecore' || scene === 'whatsapp') && (
           <group rotation={[0.05, -0.3, 0]}>
             {[-1, 0, 1].map((x, i) => (
               <Float key={i} speed={playing ? 1.4 : 0} floatIntensity={playing ? 0.5 : 0}>
@@ -272,7 +272,7 @@ export default function StoryScene(props) {
     <Canvas
       camera={{ position: [0, 1, 13], fov: 48 }}
       dpr={[1, 1.5]}
-      gl={{ antialias: true, powerPreference: 'low-power' }}
+      gl={{ antialias: true, powerPreference: 'high-performance' }}
     >
       <Universe {...props} />
     </Canvas>

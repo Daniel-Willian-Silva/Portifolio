@@ -23,8 +23,10 @@ gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   const root = useRef(null);
   const [loaded, setLoaded] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const onSceneReady = useCallback(() => setSceneReady(true), []);
   // Tema padrão salvo no navegador ('silver' = prata, 'orange' = laranja). Se mudar a chave, atualize também em index.html.
   const [accent, setAccent] = useState(() => {
     try {
@@ -82,15 +84,21 @@ export default function App() {
     }
   }, [lang, t.metaTitle]);
 
+  // Mantém a rolagem bloqueada enquanto a tela preta inicial ("dw.") termina de carregar todo o site
   useEffect(() => {
-    if (reducedMotion) return;
+    document.documentElement.classList.toggle('site-loading', !loaded);
+    return () => document.documentElement.classList.remove('site-loading');
+  }, [loaded]);
+
+  useEffect(() => {
+    if (reducedMotion || !loaded) return;
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.95,
       smoothWheel: true,
       syncTouch: false,
       anchors: true,
     });
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -101,7 +109,7 @@ export default function App() {
       lenis.destroy();
       window.removeEventListener('portfolio:modal', onModal);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, loaded]);
 
   useEffect(() => {
     if (!loaded) return;
@@ -168,7 +176,12 @@ export default function App() {
   return (
     <LazyMotion features={domAnimation} strict>
       <MotionConfig reducedMotion="user">
-        <div ref={root} className="portfolio">
+        {/* Mantém o conteúdo oculto visualmente até o fim da tela de carregamento inicial */}
+        <div
+          ref={root}
+          className={`portfolio ${loaded ? 'is-site-ready' : 'is-site-loading'}`}
+          aria-hidden={!loaded || undefined}
+        >
           <a className="skip-link" href="#main">
             {t.skipToContent}
           </a>
@@ -181,7 +194,12 @@ export default function App() {
             t={t}
           />
           <main id="main">
-            <Hero accent={accent} reducedMotion={reducedMotion} t={t} />
+            <Hero
+              accent={accent}
+              reducedMotion={reducedMotion}
+              onSceneReady={onSceneReady}
+              t={t}
+            />
             <About t={t} />
             <Experiment accent={accent} reducedMotion={reducedMotion} t={t} />
             <Projects t={t} onOpenResume={() => setResumeOpen(true)} />
@@ -193,7 +211,12 @@ export default function App() {
           <Cursor disabled={reducedMotion} />
           <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} t={t} />
           {!loaded && (
-            <Loader onComplete={finishLoading} reducedMotion={reducedMotion} text={t.loader} />
+            <Loader
+              onComplete={finishLoading}
+              reducedMotion={reducedMotion}
+              sceneReady={sceneReady}
+              text={t.loader}
+            />
           )}
         </div>
       </MotionConfig>

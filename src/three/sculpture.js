@@ -7,8 +7,8 @@ const random = (n) => {
 
 // Separate strips open real gaps; shared source normals keep the assembled metal seamless.
 export function createSculpture(mobile = false) {
-  const count = mobile ? 16 : 24;
-  const source = new TorusKnotGeometry(1.36, 0.405, count * 8, mobile ? 16 : 24, 2, 3);
+  const count = mobile ? 12 : 18;
+  const source = new TorusKnotGeometry(1.36, 0.405, count * 6, mobile ? 12 : 16, 2, 3);
   const flat = source.toNonIndexed();
   const positions = flat.getAttribute('position').array;
   const normals = flat.getAttribute('normal').array;
@@ -61,7 +61,7 @@ export function createSculpture(mobile = false) {
       ).multiplyScalar(2.5),
     };
   });
-  const particleCount = mobile ? 1000 : 2400;
+  const particleCount = mobile ? 800 : 1400;
   const particlePositions = new Float32Array(particleCount * 3);
   const targets = new Float32Array(particleCount * 3);
   const seeds = new Float32Array(particleCount);
@@ -82,7 +82,7 @@ export function createSculpture(mobile = false) {
   particles.setAttribute('aTarget', new BufferAttribute(targets, 3));
   particles.setAttribute('aSeed', new BufferAttribute(seeds, 1));
   const stars = new BufferGeometry();
-  const starPositions = new Float32Array((mobile ? 90 : 260) * 3);
+  const starPositions = new Float32Array((mobile ? 70 : 180) * 3);
   for (let i = 0; i < starPositions.length / 3; i++) {
     starPositions[i * 3] = (random(i + 2000) - 0.5) * 20;
     starPositions[i * 3 + 1] = (random(i + 2500) - 0.5) * 15;

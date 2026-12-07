@@ -1,7 +1,6 @@
 import { memo, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Lightformer } from '@react-three/drei';
-import { Bloom, EffectComposer } from '@react-three/postprocessing';
 import {
   AdditiveBlending,
   Color,
@@ -188,7 +187,7 @@ const Sculpture = memo(function Sculpture({ accent, mobile, mode, controls, expl
         {[0, 1, 2].map((i) => (
           <group key={i} rotation={[i * 0.58, i * 0.33, i * 0.72]}>
             <mesh>
-              <torusGeometry args={[2.7 + i * 0.14, 0.007, 5, 140]} />
+              <torusGeometry args={[2.7 + i * 0.14, 0.007, 5, 96]} />
               <meshBasicMaterial
                 color={
                   (orange ? ['#ff8c3c', '#ffb96e', '#e16b29'] : ['#cbd0d5', '#bec3c8', '#9fa3a7'])[
@@ -214,7 +213,7 @@ const Sculpture = memo(function Sculpture({ accent, mobile, mode, controls, expl
           </group>
         ))}
       </group>
-      <Environment key={accent} resolution={128} frames={1}>
+      <Environment key={accent} resolution={64} frames={1}>
         <Lightformer
           form="rect"
           intensity={5}
@@ -256,17 +255,13 @@ const Sculpture = memo(function Sculpture({ accent, mobile, mode, controls, expl
           target={[0, 0, 0]}
         />
       </Environment>
-      {!mobile && (
-        <EffectComposer multisampling={0} enableNormalPass={false}>
-          <Bloom luminanceThreshold={1.2} intensity={0.45} mipmapBlur />
-        </EffectComposer>
-      )}
     </>
   );
 });
 function Ready({ onReady }) {
   useEffect(() => {
-    onReady?.();
+    const frame = requestAnimationFrame(() => onReady?.());
+    return () => cancelAnimationFrame(frame);
   }, [onReady]);
   return null;
 }
@@ -286,7 +281,7 @@ export default function Scene({
       frameloop={active ? 'always' : 'never'}
       dpr={mobile ? 1 : [1, 1.25]}
       camera={{ position: [0, 0, 8.7], fov: 40 }}
-      gl={{ alpha: true, antialias: !mobile, powerPreference: 'low-power', stencil: false }}
+      gl={{ alpha: true, antialias: !mobile, powerPreference: 'high-performance', stencil: false }}
       fallback={null}
     >
       <Sculpture

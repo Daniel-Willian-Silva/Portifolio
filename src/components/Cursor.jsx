@@ -9,11 +9,30 @@ export default function Cursor({ disabled }) {
       targetY = -100,
       currentX = -100,
       currentY = -100,
-      frame;
+      frame = null;
+    const tick = () => {
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+        currentX = targetX;
+        currentY = targetY;
+        el.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+        frame = null;
+        return;
+      }
+      currentX += dx * 0.18;
+      currentY += dy * 0.18;
+      el.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+      frame = requestAnimationFrame(tick);
+    };
+    const startTick = () => {
+      if (frame === null) frame = requestAnimationFrame(tick);
+    };
     const move = (event) => {
       targetX = event.clientX;
       targetY = event.clientY;
       el.style.opacity = '1';
+      startTick();
     };
     const over = (event) => {
       const project = event.target.closest('[data-cursor]');
@@ -24,18 +43,11 @@ export default function Cursor({ disabled }) {
     const leave = () => {
       el.style.opacity = '0';
     };
-    const tick = () => {
-      currentX += (targetX - currentX) * 0.18;
-      currentY += (targetY - currentY) * 0.18;
-      el.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerover', over, { passive: true });
     document.addEventListener('mouseleave', leave);
     return () => {
-      cancelAnimationFrame(frame);
+      if (frame !== null) cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerover', over);
       document.removeEventListener('mouseleave', leave);

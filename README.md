@@ -1,4 +1,4 @@
-# Daniel willian — Portfolio
+# Dhruv Singh — Portfolio
 
 A dark, cinematic portfolio built around Dhruv’s resume and public projects: an interactive silver sculpture, floating holograms, dimensional typography, custom project interface studies, detailed case studies, and a scroll-driven visual journey.
 
@@ -7,6 +7,7 @@ A dark, cinematic portfolio built around Dhruv’s resume and public projects: a
 Requires Node.js 22.12+ (this project was built with Node.js 24).
 
 ```powershell
+cd C:\Users\2k22a\OneDrive\Desktop\my
 npm install
 npm run dev
 ```

@@ -9,6 +9,7 @@ const Scene = lazy(() => import('./Scene'));
 export default function Experiment({ accent, reducedMotion, t }) {
   const root = useRef(null);
   const progress = useRef(0);
+  const chapterRef = useRef(0);
   const [near, setNear] = useState(false);
   const [chapter, setChapter] = useState(0);
   const [initialized, setInitialized] = useState(false);
@@ -20,7 +21,7 @@ export default function Experiment({ accent, reducedMotion, t }) {
         setNear(entry.isIntersecting);
         if (entry.isIntersecting) setInitialized(true);
       },
-      { rootMargin: '250px' },
+      { rootMargin: '400px' },
     );
     observer.observe(root.current);
     return () => observer.disconnect();
@@ -37,7 +38,11 @@ export default function Experiment({ accent, reducedMotion, t }) {
           scrub: 0.7,
           onUpdate: (self) => {
             progress.current = self.progress;
-            setChapter(Math.min(2, Math.floor(self.progress * 3)));
+            const nextChapter = Math.min(2, Math.floor(self.progress * 3));
+            if (nextChapter !== chapterRef.current) {
+              chapterRef.current = nextChapter;
+              setChapter(nextChapter);
+            }
           },
         },
       });
@@ -92,7 +97,7 @@ export default function Experiment({ accent, reducedMotion, t }) {
           <span className="mono">{t.experiment.scrollCue}</span>
         </div>
         <div className="sequence-scene scene-loaded" aria-hidden="true">
-          {near && !mobile && !reducedMotion ? (
+          {initialized && !mobile && !reducedMotion ? (
             <SceneBoundary>
               <Suspense
                 fallback={
