@@ -54,6 +54,7 @@ export default function Contact({ t, onOpenResume }) {
         <div className="email-block">
           <span className="mono">{t.contact.emailPrompt}</span>
           <div>
+            {/* E-mail principal de contato (editável em src/data.js -> profile.email) */}
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <button
               className="copy-email"
@@ -69,6 +70,7 @@ export default function Contact({ t, onOpenResume }) {
           </p>
         </div>
 
+        {/* Lista de canais de contato (links e telefone configurados em src/data.js -> profile) */}
         <div className="contact-socials">
           {[
             ['GitHub', profile.github],
@@ -84,6 +86,7 @@ export default function Contact({ t, onOpenResume }) {
         </div>
       </div>
 
+      {/* Cartão com foto, nome e botões de visualizar/baixar o currículo em PDF */}
       <div className="contact-profile-card" data-reveal>
         <div className="contact-profile-id">
           <img
@@ -119,12 +122,14 @@ export default function Contact({ t, onOpenResume }) {
         <div className="footer-location">
           <MapPin size={16} />
           <div>
+            {/* Localização e fuso horário (texto em src/i18n.js -> contact; hora calculada em src/hooks.js) */}
             <span>{t.contact.locationLine}</span>
             <span>
               {time} · {t.contact.timezoneNote}
             </span>
           </div>
         </div>
+        {/* Atalho direto para iniciar conversa no WhatsApp (link em src/data.js -> profile.whatsapp) */}
         <ExternalLink className="chess-link whatsapp-link" href={profile.whatsapp}>
           <div className="whatsapp-badge" aria-hidden="true">
             <MessageCircle size={20} />
@@ -139,9 +144,11 @@ export default function Contact({ t, onOpenResume }) {
       </div>
 
       <div className="footer-bottom">
+        {/* Assinatura do rodapé (edite se quiser mudar o texto estilizado) */}
         <a className="footer-signature" href="#home">
           daniel<span>.</span>
         </a>
+        {/* Nome e ano no aviso de direitos autorais do rodapé */}
         <span className="mono">© {new Date().getFullYear()} DANIEL WILLIAM</span>
         <span className="footer-crafted mono">{t.contact.footerNote}</span>
         <a className="back-top" href="#home" aria-label={t.contact.backToTop}>

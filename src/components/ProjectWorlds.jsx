@@ -1,17 +1,21 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
+  ArrowDownToLine,
   ArrowUpRight,
   Bot,
   Check,
+  FileText,
   Hospital,
+  Mail,
   MapPin,
-  MessageSquare,
+  MessageCircle,
   Pill,
   RotateCcw,
   Send,
 } from 'lucide-react';
-import { projects } from '../data';
+import { profile, projects } from '../data';
 
+// Locais exibidos no mapa interativo do projeto Humanizy Med (altere nomes, tipos ou bairros aqui se desejar)
 const HEALTH_PLACES = [
   { id: 0, name: 'Hospital Tricentenário', type: 'hospital', area: 'Bairro Novo · Olinda' },
   { id: 1, name: 'Farmácia Central 24h', type: 'pharmacy', area: 'Casa Caiada · Olinda' },
@@ -30,11 +34,12 @@ function HumanizyWorld() {
 
   return (
     <div className="world-layout">
-      <div className="office-stage world-stage">
+      <div className="office-stage world-stage humanizy-stage">
         <div className="world-stage-label">
           <span>
-            <i /> HUMANIZY MED / MAPS API DEMO
+            <i /> HUMANIZY MED / GOOGLE MAPS API
           </span>
+          {/* Cidade exibida no cabeçalho do mapa interativo */}
           <span>OLINDA · PE</span>
         </div>
         <div className="humanizy-map-demo">
@@ -55,9 +60,9 @@ function HumanizyWorld() {
         </div>
         <div className="office-legend">
           <span>
-            <i /> Farmácias & Hospitais
+            <i /> Farmácias &amp; Hospitais
           </span>
-          <span>Integração ilustrativa com Google Maps API</span>
+          <span>Localização via Google Maps API</span>
         </div>
       </div>
 
@@ -68,7 +73,7 @@ function HumanizyWorld() {
           <br />
           <em>acessível.</em>
         </h3>
-        <p>Filtre entre hospitais e farmácias para simular a busca rápida por unidades próximas.</p>
+        <p>Filtre entre hospitais e farmácias para encontrar unidades de atendimento próximas.</p>
         <div className="department-controls" role="group" aria-label="Filtrar estabelecimentos">
           {[
             ['all', 'Todos'],
@@ -101,6 +106,7 @@ function HumanizyWorld() {
   );
 }
 
+// Documentos e colunas iniciais do painel interativo Note Core (edite os nomes dos arquivos/etapas aqui)
 const INITIAL_BLOCKS = [
   { id: 'b1', title: 'Contrato Social', tag: 'JURÍDICO', column: 0 },
   { id: 'b2', title: 'Planilha de Custos', tag: 'FINANCEIRO', column: 1 },
@@ -110,7 +116,7 @@ const BLOCK_COLUMNS = ['Entrada', 'Organizando', 'Arquivado'];
 
 function NoteCoreWorld() {
   const [blocks, setBlocks] = useState(INITIAL_BLOCKS);
-  const [message, setMessage] = useState('Mova os blocos entre colunas para testar o fluxo.');
+  const [message, setMessage] = useState('Mova os blocos entre colunas para organizar os documentos.');
 
   function move(id, column) {
     const block = blocks.find((b) => b.id === id);
@@ -128,7 +134,7 @@ function NoteCoreWorld() {
             Documentos em <em>blocos.</em>
           </h3>
         </div>
-        <p>Demonstração interativa de organização documental empresarial por blocos modulares.</p>
+        <p>Organização documental empresarial estruturada em blocos modulares.</p>
       </div>
       <div className="interactive-board">
         {BLOCK_COLUMNS.map((name, column) => (
@@ -185,64 +191,245 @@ function NoteCoreWorld() {
   );
 }
 
-const BOT_PROMPTS = [
-  {
-    q: 'Quais horários de atendimento?',
-    a: 'Fluxo n8n acionado via Docker: atendimento automatizado disponível 24h com triagem inteligente.',
-  },
-  {
-    q: 'Como enviar um documento?',
-    a: 'Fluxo n8n: recebi sua solicitação e encaminhei as instruções automáticas para anexo.',
-  },
-  {
-    q: 'Falar com suporte técnico',
-    a: 'Fluxo n8n: ticket registrado e conversa direcionada com contexto completo.',
-  },
-];
+// Identifica palavras-chave digitadas pelo visitante no chat e relaciona com as 3 perguntas principais (why, resume, contact)
+function matchPromptByInput(text, prompts) {
+  const normalized = text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
 
-function ChatbotWorld() {
-  const [step, setStep] = useState(0);
-  const current = BOT_PROMPTS[step];
+  if (
+    /curricul|resume|\bcv\b|\bpdf\b|lebenslauf|резюме|document|envi/.test(normalized)
+  ) {
+    return prompts.find((p) => p.id === 'resume') || prompts[1];
+  }
+  if (
+    /convers|contat|contact|whats|email|e-mail|mail|linkedin|github|falar|talk|telefon|call|поговор|связ|kontak/.test(
+      normalized,
+    )
+  ) {
+    return prompts.find((p) => p.id === 'contact') || prompts[2];
+  }
+  if (
+    /escolh|por que|porque|why|warum|perche|почему|diferenc|habilid|stack|skill|perfil|daniel/.test(
+      normalized,
+    )
+  ) {
+    return prompts.find((p) => p.id === 'why') || prompts[0];
+  }
+  return null;
+}
+
+// Espaço interativo do Chatbot WhatsApp — perguntas e respostas editáveis em src/i18n.js -> projects.whatsappBot
+function ChatbotWorld({ t, onOpenResume }) {
+  const botCopy = t.projects.whatsappBot;
+  const prompts = botCopy.prompts;
+  const threadRef = useRef(null);
+  const [draft, setDraft] = useState('');
+  const [activePromptId, setActivePromptId] = useState(null);
+  const [messages, setMessages] = useState(() => [
+    { id: 'welcome', sender: 'bot', text: botCopy.welcome, type: 'welcome' },
+  ]);
+
+  useEffect(() => {
+    setMessages([{ id: 'welcome', sender: 'bot', text: botCopy.welcome, type: 'welcome' }]);
+    setActivePromptId(null);
+  }, [botCopy.welcome]);
+
+  useEffect(() => {
+    const el = threadRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages]);
+
+  function askPrompt(prompt) {
+    const stamp = Date.now();
+    setActivePromptId(prompt.id);
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${stamp}`, sender: 'user', text: prompt.question },
+      {
+        id: `b-${stamp}`,
+        sender: 'bot',
+        text: prompt.answer,
+        type: prompt.type || 'text',
+      },
+    ]);
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const trimmed = draft.trim();
+    if (!trimmed) return;
+    setDraft('');
+
+    const matched = matchPromptByInput(trimmed, prompts);
+    const stamp = Date.now();
+    if (matched) {
+      setActivePromptId(matched.id);
+      setMessages((prev) => [
+        ...prev,
+        { id: `u-${stamp}`, sender: 'user', text: trimmed },
+        {
+          id: `b-${stamp}`,
+          sender: 'bot',
+          text: matched.answer,
+          type: matched.type || 'text',
+        },
+      ]);
+      return;
+    }
+
+    setActivePromptId(null);
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${stamp}`, sender: 'user', text: trimmed },
+      {
+        id: `b-${stamp}`,
+        sender: 'bot',
+        text: botCopy.fallbackAnswer,
+        type: 'fallback',
+      },
+    ]);
+  }
+
+  function resetConversation() {
+    setActivePromptId(null);
+    setMessages([{ id: 'welcome', sender: 'bot', text: botCopy.welcome, type: 'welcome' }]);
+  }
 
   return (
     <div className="world-layout">
       <div className="world-stage bot-stage">
-        <div className="world-stage-label">
-          <span>
-            <i /> WHATSAPP BOT / N8N + DOCKER
-          </span>
-          <span>FLUXO ATIVO</span>
-        </div>
-        <div className="bot-chat-preview">
-          <div className="bot-msg bot-msg-user">
-            <MessageSquare size={14} />
-            <span>{current.q}</span>
+        <div className="bot-header-bar">
+          <div className="bot-header-identity">
+            <span className="bot-avatar" aria-hidden="true">
+              <MessageCircle size={16} />
+            </span>
+            <div>
+              <strong>{botCopy.headerTitle}</strong>
+              <span>
+                <i /> {botCopy.statusOnline}
+              </span>
+            </div>
           </div>
-          <div className="bot-msg bot-msg-reply">
-            <Bot size={15} />
-            <span>{current.a}</span>
-          </div>
+          <button
+            type="button"
+            className="bot-clear-btn"
+            onClick={resetConversation}
+            title={botCopy.resetLabel}
+            aria-label={botCopy.resetLabel}
+          >
+            <RotateCcw size={13} />
+          </button>
         </div>
+
+        <div className="bot-messages" ref={threadRef} aria-live="polite">
+          {messages.map((msg) => (
+            <div
+              key={msg.id}
+              className={`bot-msg ${msg.sender === 'user' ? 'bot-msg-user' : 'bot-msg-reply'}`}
+            >
+              {msg.sender === 'bot' && <Bot size={15} className="bot-msg-icon" aria-hidden="true" />}
+              <div className="bot-msg-content">
+                <p>{msg.text}</p>
+
+                {/* Quando a pergunta for sobre currículo, exibe botões para visualizar e baixar o PDF (src/data.js -> profile.resume) */}
+                {msg.type === 'resume' && (
+                  <div className="bot-msg-actions">
+                    <button
+                      type="button"
+                      className="bot-action-btn is-primary"
+                      onClick={onOpenResume}
+                    >
+                      <FileText size={14} aria-hidden="true" />
+                      {botCopy.viewResumeBtn}
+                    </button>
+                    <a
+                      className="bot-action-btn"
+                      href={profile.resume}
+                      download={profile.resumeFilename}
+                    >
+                      <ArrowDownToLine size={14} aria-hidden="true" />
+                      {botCopy.downloadResumeBtn}
+                    </a>
+                  </div>
+                )}
+
+                {/* Quando a pergunta for sobre contato, exibe os links reais configurados em src/data.js -> profile */}
+                {msg.type === 'contact' && (
+                  <div className="bot-msg-actions">
+                    <a
+                      className="bot-action-btn is-primary"
+                      href={profile.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MessageCircle size={14} aria-hidden="true" />
+                      WhatsApp
+                    </a>
+                    <a className="bot-action-btn" href={`mailto:${profile.email}`}>
+                      <Mail size={14} aria-hidden="true" />
+                      E-mail
+                    </a>
+                    <a
+                      className="bot-action-btn"
+                      href={profile.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      LinkedIn
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
+                    <a
+                      className="bot-action-btn"
+                      href={profile.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <form className="bot-composer" onSubmit={handleSubmit}>
+          <input
+            type="text"
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            placeholder={botCopy.placeholder}
+            aria-label={botCopy.placeholder}
+          />
+          <button type="submit" aria-label={botCopy.sendLabel}>
+            <Send size={14} aria-hidden="true" />
+          </button>
+        </form>
       </div>
 
       <div className="world-control-panel">
-        <span className="world-eyebrow">03 / CHATBOT PARA WHATSAPP</span>
+        <span className="world-eyebrow">03 / CHATBOT WHATSAPP</span>
         <h3>
-          Automação
+          {botCopy.panelTitleTop}
           <br />
-          <em>conversacional.</em>
+          <em>{botCopy.panelTitleAccent}</em>
         </h3>
-        <p>Selecione uma mensagem de exemplo para simular o fluxo orquestrado via n8n e Docker.</p>
+        <p>{botCopy.panelDesc}</p>
+        <span className="world-eyebrow bot-quick-label">{botCopy.quickLabel}</span>
         <div className="bot-prompt-list">
-          {BOT_PROMPTS.map((item, i) => (
+          {prompts.map((item) => (
             <button
-              key={item.q}
+              key={item.id}
               type="button"
-              className="world-secondary"
-              aria-pressed={step === i}
-              onClick={() => setStep(i)}
+              className={`world-secondary ${activePromptId === item.id ? 'is-active' : ''}`}
+              aria-pressed={activePromptId === item.id}
+              onClick={() => askPrompt(item)}
             >
-              <Send size={13} /> {item.q}
+              <Send size={13} aria-hidden="true" />
+              <span>{item.question}</span>
             </button>
           ))}
         </div>
@@ -251,7 +438,7 @@ function ChatbotWorld() {
   );
 }
 
-export default function ProjectWorlds({ t, onSelectProject }) {
+export default function ProjectWorlds({ t, onSelectProject, onOpenResume }) {
   const [world, setWorld] = useState(0);
   const tabs = useRef([]);
   const worldProjects = [projects[0], projects[1], projects[3]];
@@ -274,7 +461,9 @@ export default function ProjectWorlds({ t, onSelectProject }) {
         <span className="world-eyebrow">{t.projects.worldsTop}</span>
         <span>{t.projects.worldsSub}</span>
       </div>
+      {/* Projetos conectados às 3 abas interativas (índices do array projects em src/data.js) */}
       <div className="world-tabs" role="tablist" aria-label={t.projects.worldsTop}>
+        {/* Nomes exibidos nas abas do espaço interativo */}
         {['Humanizy Med', 'Note Core', 'Chatbot WhatsApp'].map((name, i) => (
           <button
             key={name}
@@ -300,7 +489,13 @@ export default function ProjectWorlds({ t, onSelectProject }) {
         tabIndex={0}
         key={world}
       >
-        {world === 0 ? <HumanizyWorld /> : world === 1 ? <NoteCoreWorld /> : <ChatbotWorld />}
+        {world === 0 ? (
+          <HumanizyWorld />
+        ) : world === 1 ? (
+          <NoteCoreWorld />
+        ) : (
+          <ChatbotWorld t={t} onOpenResume={onOpenResume} />
+        )}
       </div>
       <div className="worlds-bottom">
         <span>

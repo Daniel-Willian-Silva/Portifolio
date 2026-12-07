@@ -71,6 +71,7 @@ export default function ProjectDetail({ project, onClose, t }) {
             <div key={num}>
               <span className="mono">{num}</span>
               <div>
+                {/* Títulos das 3 etapas exibidas na janela de detalhes do projeto */}
                 <h3>{['Desafio / Objetivo', 'Abordagem', 'Resultado'][i]}</h3>
                 <p>{text}</p>
               </div>
@@ -83,6 +84,7 @@ export default function ProjectDetail({ project, onClose, t }) {
           ))}
         </div>
         <div className="dialog-actions">
+          {/* Link para o repositório deste projeto no GitHub (configurado em src/data.js) */}
           <ExternalLink className="button button-primary" href={project.github}>
             <Github size={17} />
             {t.projects.githubLabel}

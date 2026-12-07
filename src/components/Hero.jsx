@@ -103,6 +103,7 @@ export default function Hero({ accent, reducedMotion, t }) {
         <div className="hero-role hero-reveal">
           <span className="tiny-star">✳</span> {t.hero.role}
         </div>
+        {/* Título principal gigante da capa — vem de profile.firstName e profile.lastName em src/data.js */}
         <h1 id="hero-title" className="hero-title" aria-label={profile.name}>
           <span className="hero-title-line" aria-hidden="true">
             <span>
@@ -146,6 +147,7 @@ export default function Hero({ accent, reducedMotion, t }) {
             {t.hero.letsTalk} <MoveUpRight size={16} aria-hidden="true" />
           </Magnetic>
         </div>
+        {/* Botão para abrir o Modo História interativo e selo com iniciais */}
         <button
           className="story-trigger"
           aria-haspopup="dialog"
@@ -158,8 +160,10 @@ export default function Hero({ accent, reducedMotion, t }) {
       <div className="hero-bottom hero-reveal">
         <div className="hero-edition mono">
           <span>{t.hero.selectedPortfolio}</span>
+          {/* Ano exibido na base da capa */}
           <span>© 2026</span>
         </div>
+        {/* Links sociais da capa (endereços configurados em src/data.js -> profile) */}
         <div className="hero-socials">
           <ExternalLink href={profile.github} aria-label="GitHub">
             <Github size={18} />

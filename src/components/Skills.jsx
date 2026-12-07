@@ -18,6 +18,7 @@ export default function Skills({ t }) {
         <p>{t.skills.copy}</p>
       </div>
 
+      {/* Grupos de conhecimentos técnicos (itens editáveis em src/i18n.js -> skills.groups) */}
       <div className="skill-groups">
         {t.skills.groups.map((group, idx) => {
           const Icon = GROUP_ICONS[idx] || Braces;
@@ -42,6 +43,7 @@ export default function Skills({ t }) {
         })}
       </div>
 
+      {/* Faixa de ferramentas de análise e produtividade Office (editável em src/i18n.js -> skills.officeItems) */}
       <div className="foundation-line" data-reveal>
         <Code2 size={18} />
         <span>{t.skills.officeTitle}</span>
@@ -52,12 +54,14 @@ export default function Skills({ t }) {
         </div>
       </div>
 
+      {/* Cartões de competências profissionais (soft skills) e idiomas falados (src/i18n.js -> skills) */}
       <div className="achievement-grid" data-reveal>
         <div className="achievement">
           <div className="achievement-icon">
             <Sparkles size={24} />
           </div>
           <div>
+            {/* Rótulo superior do bloco de competências */}
             <span className="mono">SOFT SKILLS</span>
             <h3>{t.skills.competenciesTitle}</h3>
             <div className="tech-tags competency-tags">
@@ -69,8 +73,11 @@ export default function Skills({ t }) {
         </div>
 
         <div className="achievement credentials">
-          <Globe2 size={26} />
+          <div className="achievement-icon">
+            <Globe2 size={24} />
+          </div>
           <div>
+            {/* Rótulo superior do bloco de idiomas */}
             <span className="mono">COMUNICAÇÃO</span>
             <h3>{t.skills.languagesTitle}</h3>
             <div className="spoken-languages-list">

@@ -1,9 +1,11 @@
 <!doctype html>
+<!-- Idioma padrão da página HTML (altere se mudar o idioma principal do site) -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08090b" />
+    <!-- Script de tema: salva e lê a escolha entre tema prata ('silver') e laranja ('orange') no navegador -->
     <script>
       try {
         document.documentElement.dataset.theme =
@@ -20,16 +22,19 @@
       type="font/woff2"
       crossorigin
     />
+    <!-- Descrição exibida nos resultados de busca (Google) -->
     <meta
       name="description"
       content="Daniel William — Desenvolvedor Full Stack Júnior em Olinda, Pernambuco, Brasil. Soluções digitais, inteligência artificial, automação e desenvolvimento web."
     />
+    <!-- Cartão de compartilhamento para WhatsApp, LinkedIn e redes sociais (OpenGraph / Twitter) -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Daniel William — Desenvolvedor Full Stack" />
     <meta
       property="og:description"
       content="Desenvolvedor Full Stack Júnior em Olinda, PE. Projetos em desenvolvimento web, Python, inteligência artificial e automação."
     />
+    <!-- Imagem exibida ao compartilhar o link do portfólio (salva em /public/images/profile/) -->
     <meta property="og:image" content="/images/profile/daniel-william.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Daniel William — Desenvolvedor Full Stack" />
@@ -38,8 +43,12 @@
       content="Desenvolvedor Full Stack Júnior. Portfólio, projetos, certificações e trajetória profissional."
     />
     <meta name="twitter:image" content="/images/profile/daniel-william.jpg" />
+    <!-- Ícone exibido na aba do navegador (arquivo em /public/favicon.svg) -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Título exibido na aba do navegador antes do React carregar -->
     <title>Daniel William — Desenvolvedor Full Stack</title>
+    <!-- Dados estruturados para buscadores (SEO): nome, cargo, contato, cidade e links das redes.
+         Atenção: não adicione comentários // dentro do bloco JSON abaixo para não quebrar o formato JSON-LD. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -64,6 +73,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Conteúdo alternativo caso o navegador esteja com JavaScript desativado (atualize links, e-mail e PDF se mudar) -->
     <noscript
       ><div
         style="

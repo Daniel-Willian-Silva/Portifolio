@@ -10,6 +10,7 @@ export default function Navbar({ accent, onAccentChange, lang, onLangChange, onO
   const [active, setActive] = useState('');
   const menuButton = useRef(null);
 
+  // Links de navegação das seções da página (altere os textos em src/i18n.js -> nav; os IDs devem bater com cada <section id="...">)
   const links = [
     { href: '#work', label: t.nav.work },
     { href: '#about', label: t.nav.about },
@@ -54,6 +55,7 @@ export default function Navbar({ accent, onAccentChange, lang, onLangChange, onO
         <span className="brand-emblem">
           <Monogram />
         </span>
+        {/* Nome e subtítulo exibidos no canto superior esquerdo da barra de navegação */}
         <span className="wordmark-name">
           DANIEL WILLIAM<span>FULL STACK DEVELOPER</span>
         </span>
@@ -145,6 +147,7 @@ export default function Navbar({ accent, onAccentChange, lang, onLangChange, onO
               ))}
             </div>
           </div>
+          {/* Botão para abrir o modal de visualização do currículo em PDF */}
           <button
             type="button"
             className="mobile-resume"
@@ -155,6 +158,7 @@ export default function Navbar({ accent, onAccentChange, lang, onLangChange, onO
           >
             {t.nav.viewResume} <FileText size={18} />
           </button>
+          {/* Link direto para baixar o currículo em PDF (caminho e nome definidos em src/data.js) */}
           <a
             className="mobile-resume"
             href={profile.resume}

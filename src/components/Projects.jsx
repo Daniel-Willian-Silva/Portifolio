@@ -9,7 +9,7 @@ import ProjectWorlds from './ProjectWorlds';
 
 const ProjectDetail = lazy(() => import('./ProjectDetail'));
 
-export default function Projects({ t }) {
+export default function Projects({ t, onOpenResume }) {
   const [selected, setSelected] = useState(null);
 
   return (
@@ -25,8 +25,9 @@ export default function Projects({ t }) {
         <p>{t.projects.subheading}</p>
       </div>
 
-      <ProjectWorlds t={t} onSelectProject={setSelected} />
+      <ProjectWorlds t={t} onSelectProject={setSelected} onOpenResume={onOpenResume} />
 
+      {/* Grade dos projetos listados em src/data.js -> projects (textos detalhados em src/i18n.js -> projects.items) */}
       <div className="project-grid">
         {projects.map((project, index) => {
           const copy = t.projects.items[project.id];
@@ -68,6 +69,7 @@ export default function Projects({ t }) {
                     <button className="inline-link" onClick={() => setSelected(project)}>
                       {t.projects.caseStudy} <Plus size={15} />
                     </button>
+                    {/* Link do repositório no GitHub deste projeto (altere "github" do item em src/data.js) */}
                     <ExternalLink
                       href={project.github}
                       className="inline-link"
@@ -83,6 +85,7 @@ export default function Projects({ t }) {
         })}
       </div>
 
+      {/* Link geral para todos os repositórios no GitHub (configurado em src/data.js -> profile.github) */}
       <div className="more-work" data-reveal>
         <span className="mono">{t.projects.moreLabel}</span>
         <TextLink href={profile.github}>

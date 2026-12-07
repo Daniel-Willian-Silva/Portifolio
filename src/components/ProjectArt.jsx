@@ -30,6 +30,7 @@ function BrowserBar({ title }) {
   );
 }
 
+// Arte visual do projeto 01: Humanizy Med (edite aqui os textos/nomes exibidos dentro da miniatura da interface)
 export function HumanizyArt() {
   return (
     <div className="project-art ethara-art" aria-hidden="true">
@@ -52,6 +53,7 @@ export function HumanizyArt() {
                 Med
               </span>
             </div>
+            {/* Cidade exibida no painel lateral da miniatura */}
             <div className="mock-workspace">Olinda · PE</div>
             <small>FILTROS</small>
             <div className="selected">
@@ -63,6 +65,7 @@ export function HumanizyArt() {
             <div>
               <Pill size={12} /> Farmácias
             </div>
+            {/* Nome e iniciais do autor na barra lateral da miniatura */}
             <div className="mock-user">
               <span>DW</span>
               <div>
@@ -143,6 +146,7 @@ export function HumanizyArt() {
   );
 }
 
+// Arte visual do projeto 02: Note Core (edite aqui os blocos e título visual da miniatura)
 export function NoteCoreArt() {
   const columns = [
     {
@@ -183,6 +187,7 @@ export function NoteCoreArt() {
             <FolderKanban size={14} /> Blocos Corporativos
           </span>
           <div>
+            {/* Iniciais do autor no avatar da miniatura */}
             <span className="mock-avatar">DW</span>
           </div>
         </div>
@@ -209,6 +214,7 @@ export function NoteCoreArt() {
   );
 }
 
+// Arte visual do projeto 03: Alfabetiza IA (títulos e selos exibidos no cartão)
 export function AlfabetizaArt() {
   return (
     <div className="project-art vision-art dw-study-art" aria-hidden="true">
@@ -247,6 +253,7 @@ export function AlfabetizaArt() {
   );
 }
 
+// Arte visual do projeto 04: Chatbot para WhatsApp (fluxo n8n + Docker)
 export function WhatsappBotArt() {
   return (
     <div className="project-art vision-art dw-study-art" aria-hidden="true">
@@ -284,6 +291,7 @@ export function WhatsappBotArt() {
   );
 }
 
+// Arte visual do projeto 05: Análise da qualidade do ar (Python)
 export function AirQualityArt() {
   return (
     <div className="project-art vision-art dw-study-art" aria-hidden="true">
@@ -317,6 +325,7 @@ export function AirQualityArt() {
   );
 }
 
+// Arte visual do projeto 06: Análise de preços (Python)
 export function PriceAnalysisArt() {
   return (
     <div className="project-art vision-art dw-study-art" aria-hidden="true">

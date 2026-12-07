@@ -1,3 +1,10 @@
+// ============================================================================
+// ARQUIVO DE TEXTOS E IDIOMAS DO PORTFÓLIO (7 IDIOMAS)
+// Sempre que alterar algum texto, nome de faculdade, empresa, projeto ou
+// resposta do chatbot, atualize primeiro em "ptBR" e depois nos demais idiomas.
+// ============================================================================
+
+// Idiomas disponíveis no seletor do menu superior e menu mobile
 export const LANGUAGES = [
   { code: 'pt-BR', short: 'PT-BR', label: 'Português (Brasil)' },
   { code: 'pt-PT', short: 'PT-PT', label: 'Português (Portugal)' },
@@ -8,9 +15,12 @@ export const LANGUAGES = [
   { code: 'ru', short: 'RU', label: 'Русский' },
 ];
 
+// Idioma principal: Português do Brasil (pt-BR)
 const ptBR = {
+  // Título exibido na aba do navegador quando o idioma está em PT-BR
   metaTitle: 'Daniel William — Desenvolvedor Full Stack',
   skipToContent: 'Ir para o conteúdo',
+  // Nomes dos links no menu superior e botões de currículo/tema
   nav: {
     work: 'Projetos',
     about: 'Sobre',
@@ -26,6 +36,7 @@ const ptBR = {
     languageLabel: 'Idioma do portfólio',
   },
   loader: 'ORGANIZANDO IDEIAS E SOLUÇÕES',
+  // Textos da capa principal (Hero), disponibilidade e título do experimento 3D
   hero: {
     topline: 'TECNOLOGIA, IA E AUTOMAÇÃO COM PROPÓSITO.',
     availability: 'ABERTO A ESTÁGIO E VAGAS JÚNIOR',
@@ -45,6 +56,7 @@ const ptBR = {
     labReassemble: 'Reconstruir',
     labHint: 'ARRASTE PARA GIRAR · SEGURE PARA DESMONTAR',
   },
+  // Seção "Sobre mim": legenda da foto, parágrafos e cartões de resumo (objetivo, faculdade, projetos)
   about: {
     sectionLabel: 'SOBRE MIM',
     photoCaption: 'OLINDA, PERNAMBUCO · BRASIL',
@@ -59,6 +71,7 @@ const ptBR = {
       'Minha trajetória é marcada pela busca contínua por conhecimento, desenvolvimento de projetos próprios e aprimoramento das minhas habilidades técnicas.',
     ],
     journeyLink: 'Conhecer formação e experiência',
+    // Cartões de destaque logo abaixo de "Sobre mim" (altere ano, faculdade ou quantidade de projetos aqui)
     stats: [
       {
         tag: 'OBJETIVO PROFISSIONAL',
@@ -86,6 +99,7 @@ const ptBR = {
       'PYTHON & ANÁLISE DE DADOS',
     ],
   },
+  // Seção da escultura 3D animada durante a rolagem da página
   experiment: {
     topline: 'PENSAMENTO EM MOVIMENTO',
     scrollCue: 'ROLE PARA TRANSFORMAR ↓',
@@ -112,6 +126,7 @@ const ptBR = {
     ],
     steps: ['CURIOSIDADE', 'PRÁTICA', 'IMPACTO'],
   },
+  // Seção de Projetos, abas interativas e textos/perguntas do Chatbot WhatsApp
   projects: {
     sectionLabel: 'PROJETOS DESENVOLVIDOS',
     heading: 'Ideias que viram ',
@@ -122,9 +137,52 @@ const ptBR = {
     allRepos: 'Explorar repositórios no GitHub',
     moreLabel: 'FORMAÇÃO E PRÁTICA CONTÍNUA',
     worldsTop: 'ESPAÇO INTERATIVO',
-    worldsSub: 'DEMONSTRAÇÕES ILUSTRATIVAS DOS PROJETOS',
+    worldsSub: 'EXPERIÊNCIA INTERATIVA DOS PROJETOS',
     worldsBottom: 'EXPLORANDO',
     worldsViewDetails: 'Ver detalhes do projeto',
+    // Textos, perguntas rápidas e respostas do Chatbot WhatsApp (os links reais dos botões vêm de src/data.js -> profile)
+    whatsappBot: {
+      panelTitleTop: 'Atendimento',
+      panelTitleAccent: 'direto.',
+      panelDesc:
+        'Converse com o assistente no WhatsApp para conhecer os diferenciais de Daniel William, receber o currículo em PDF ou acessar os canais de contato.',
+      quickLabel: 'PERGUNTAS RÁPIDAS',
+      headerTitle: 'Daniel William · Assistente',
+      statusOnline: 'online agora',
+      welcome:
+        'Olá! Sou o assistente de Daniel William. Escolha uma das perguntas abaixo ou envie uma mensagem para saber mais.',
+      placeholder: 'Digite sua mensagem...',
+      sendLabel: 'Enviar mensagem',
+      resetLabel: 'Limpar conversa',
+      viewResumeBtn: 'Visualizar currículo (PDF)',
+      downloadResumeBtn: 'Baixar Curriculo_Daniel_William.pdf', // Atualize se mudar o nome do arquivo PDF
+      prompts: [
+        {
+          id: 'why',
+          question: 'Por que escolher Daniel William?',
+          answer:
+            'Daniel William une curiosidade técnica, dedicação e aprendizado rápido. Ele possui base sólida em Desenvolvimento Full Stack (HTML, CSS, JavaScript, Angular, Node.js, Python, Java, Kotlin, SQL e MySQL), além de ferramentas modernas como Docker, n8n, Power BI e API do Google Maps. Na UPinfor, desenvolveu comunicação clara, empatia e didática ensinando pessoas de diferentes idades — qualidades que leva para resolver problemas reais com código limpo e foco em impacto.',
+        },
+        {
+          id: 'resume',
+          question: 'Quero que me envie o currículo do dono do portfólio.',
+          answer:
+            'Com certeza! Aqui está o currículo oficial de Daniel William em PDF. Você pode visualizá-lo agora mesmo ou fazer o download direto pelos botões abaixo:',
+          type: 'resume',
+        },
+        {
+          id: 'contact',
+          question: 'Por onde eu posso conversar com o dono do portfólio?',
+          // Se mudar seu telefone ou e-mail em src/data.js, atualize também o texto abaixo
+          answer:
+            'Você pode falar diretamente com Daniel William pelo WhatsApp (+55 81 99400-4936), enviar um e-mail para danielwilliandasilva@gmail.com ou conectar-se pelo LinkedIn e GitHub através dos links abaixo:',
+          type: 'contact',
+        },
+      ],
+      fallbackAnswer:
+        'Posso ajudar com os diferenciais profissionais de Daniel William, enviar o currículo oficial em PDF ou compartilhar os canais diretos de contato. Selecione uma das opções ao lado para receber a resposta imediata.',
+    },
+    // Descrições e detalhes individuais dos 6 projetos (as chaves devem bater com os "id" de src/data.js -> projects)
     items: {
       humanizy: {
         category: 'GEOLOCALIZAÇÃO · WEB',
@@ -236,6 +294,7 @@ const ptBR = {
       },
     },
   },
+  // Seção "Formação & Experiência": altere empresa (UPinfor), atividades e faculdade (UNINASSAU) aqui
   journey: {
     sectionLabel: 'FORMAÇÃO & EXPERIÊNCIA',
     headingTop: 'Sempre aprendendo.',
@@ -260,6 +319,7 @@ const ptBR = {
     educationDesc:
       'Formação universitária voltada à engenharia de software, banco de dados, lógica de programação, arquitetura de sistemas e soluções digitais.',
   },
+  // Seção "Conhecimentos & Competências": stacks técnicas, Pacote Office, soft skills e idiomas falados
   skills: {
     sectionLabel: 'CONHECIMENTOS & COMPETÊNCIAS',
     headingTop: 'Base técnica sólida.',
@@ -308,6 +368,7 @@ const ptBR = {
     officeTitle: 'Produtividade Microsoft Office',
     officeItems: ['Power BI', 'Microsoft Excel', 'Microsoft Word', 'Microsoft PowerPoint'],
   },
+  // Rótulos e datas traduzidas da seção de Certificados (os certificados ficam em src/data.js -> certificates)
   certificates: {
     sectionLabel: 'CURSOS E CERTIFICADOS',
     headingTop: 'Qualificações ',
@@ -322,6 +383,7 @@ const ptBR = {
       tech: 'Tecnologia e informática',
       languages: 'Idiomas',
     },
+    // Sempre que adicionar uma nova data (dateKey) em src/data.js, cadastre o texto correspondente aqui
     dates: {
       nov2026: 'Novembro de 2026',
       may2026: 'Maio de 2026',
@@ -337,6 +399,7 @@ const ptBR = {
     pendingFile: 'Documento original aguardando envio (dados verificados no currículo)',
     closeModal: 'Fechar visualização',
   },
+  // Seção final de Contato, localização, fuso horário e card de currículo no rodapé
   contact: {
     sectionLabel: 'CONTATO & REDES',
     availability: 'DISPONÍVEL PARA ESTÁGIO E OPORTUNIDADES JÚNIOR',
@@ -357,6 +420,7 @@ const ptBR = {
     viewResume: 'Visualizar PDF',
     downloadResume: 'Baixar PDF',
   },
+  // Textos da janela modal de visualização do currículo em PDF
   resumeModal: {
     kicker: 'DOCUMENTO PROFISSIONAL',
     title: 'Currículo de Daniel William',
@@ -366,6 +430,7 @@ const ptBR = {
     noPrintNote: 'Disponível exclusivamente para visualização e download.',
     close: 'Fechar currículo',
   },
+  // Textos da apresentação interativa (Modo História)
   story: {
     header: 'DW / TRAJETÓRIA DE DANIEL WILLIAM',
     sub: 'APRESENTAÇÃO INTERATIVA',
@@ -388,6 +453,7 @@ const ptBR = {
   },
 };
 
+// Tradução: Português de Portugal (pt-PT) — herda os textos de ptBR e adapta termos específicos
 const ptPT = {
   ...ptBR,
   metaTitle: 'Daniel William — Programador Full Stack',
@@ -427,6 +493,10 @@ const ptPT = {
       },
     ],
   },
+  projects: {
+    ...ptBR.projects,
+    worldsViewDetails: 'Ver detalhes do projeto',
+  },
   contact: {
     ...ptBR.contact,
     sectionLabel: 'CONTACTO & REDES',
@@ -440,6 +510,7 @@ const ptPT = {
   },
 };
 
+// Tradução: Inglês (en) — usada também como base padrão para outros idiomas internacionais
 const en = {
   metaTitle: 'Daniel William — Full Stack Developer',
   skipToContent: 'Skip to content',
@@ -554,9 +625,49 @@ const en = {
     allRepos: 'Explore repositories on GitHub',
     moreLabel: 'CONTINUOUS PRACTICE & LEARNING',
     worldsTop: 'INTERACTIVE WORKSPACE',
-    worldsSub: 'ILLUSTRATIVE PROJECT DEMONSTRATIONS',
+    worldsSub: 'INTERACTIVE PROJECT EXPERIENCE',
     worldsBottom: 'EXPLORING',
     worldsViewDetails: 'View project details',
+    whatsappBot: {
+      panelTitleTop: 'Direct',
+      panelTitleAccent: 'conversation.',
+      panelDesc:
+        'Ask the WhatsApp assistant why Daniel William stands out, request his PDF résumé, or get direct contact channels.',
+      quickLabel: 'QUICK QUESTIONS',
+      headerTitle: 'Daniel William · Assistant',
+      statusOnline: 'online now',
+      welcome:
+        'Hi! I am Daniel William’s assistant. Pick one of the quick questions below or type a message to learn more.',
+      placeholder: 'Type your message...',
+      sendLabel: 'Send message',
+      resetLabel: 'Clear chat',
+      viewResumeBtn: 'View résumé (PDF)',
+      downloadResumeBtn: 'Download Curriculo_Daniel_William.pdf',
+      prompts: [
+        {
+          id: 'why',
+          question: 'Why choose Daniel William?',
+          answer:
+            'Daniel William combines technical curiosity, strong work ethic, and fast learning. He works across the Full Stack (HTML, CSS, JavaScript, Angular, Node.js, Python, Java, Kotlin, SQL, MySQL) along with Docker, n8n, Power BI, and Google Maps API. At UPinfor, teaching technology to learners of all ages sharpened his communication, empathy, and clarity—strengths he brings to every software project.',
+        },
+        {
+          id: 'resume',
+          question: 'Please send me the portfolio owner’s résumé.',
+          answer:
+            'Of course! Here is Daniel William’s official PDF résumé. You can view it right here or download a copy using the buttons below:',
+          type: 'resume',
+        },
+        {
+          id: 'contact',
+          question: 'Where can I talk to the portfolio owner?',
+          answer:
+            'You can reach Daniel William directly on WhatsApp (+55 81 99400-4936), email him at danielwilliandasilva@gmail.com, or connect via LinkedIn and GitHub below:',
+          type: 'contact',
+        },
+      ],
+      fallbackAnswer:
+        'I can share why Daniel William is a great fit, send his official PDF résumé, or share his direct contact channels. Pick any of the quick questions to get an instant answer.',
+    },
     items: {
       humanizy: {
         category: 'GEOLOCATION · WEB',
@@ -820,6 +931,7 @@ const en = {
   },
 };
 
+// Tradução: Espanhol (es)
 const es = {
   ...en,
   metaTitle: 'Daniel William — Desarrollador Full Stack',
@@ -905,9 +1017,49 @@ const es = {
     githubLabel: 'Ver en GitHub',
     allRepos: 'Explorar repositorios en GitHub',
     worldsTop: 'ESPACIO INTERACTIVO',
-    worldsSub: 'DEMOSTRACIONES ILUSTRATIVAS',
+    worldsSub: 'EXPERIENCIA INTERACTIVA DE PROYECTOS',
     worldsBottom: 'EXPLORANDO',
     worldsViewDetails: 'Ver detalles del proyecto',
+    whatsappBot: {
+      panelTitleTop: 'Atención',
+      panelTitleAccent: 'directa.',
+      panelDesc:
+        'Conversa con el asistente por WhatsApp para conocer el perfil de Daniel William, recibir su currículum en PDF o ver sus canales de contacto.',
+      quickLabel: 'PREGUNTAS RÁPIDAS',
+      headerTitle: 'Daniel William · Asistente',
+      statusOnline: 'en línea ahora',
+      welcome:
+        '¡Hola! Soy el asistente de Daniel William. Elige una de las preguntas rápidas o escribe un mensaje.',
+      placeholder: 'Escribe tu mensaje...',
+      sendLabel: 'Enviar mensaje',
+      resetLabel: 'Limpiar conversación',
+      viewResumeBtn: 'Ver currículum (PDF)',
+      downloadResumeBtn: 'Descargar Curriculo_Daniel_William.pdf',
+      prompts: [
+        {
+          id: 'why',
+          question: '¿Por qué elegir a Daniel William?',
+          answer:
+            'Daniel William combina curiosidad técnica, dedicación y rápido aprendizaje. Domina desarrollo Full Stack (HTML, CSS, JavaScript, Angular, Node.js, Python, Java, Kotlin, SQL y MySQL) junto con Docker, n8n, Power BI y API de Google Maps. En UPinfor desarrolló comunicación clara y didáctica enseñando tecnología a personas de todas las edades.',
+        },
+        {
+          id: 'resume',
+          question: 'Quiero que me envíes el currículum del dueño del portafolio.',
+          answer:
+            '¡Por supuesto! Aquí tienes el currículum oficial de Daniel William en PDF. Puedes abrirlo ahora o descargarlo directamente abajo:',
+          type: 'resume',
+        },
+        {
+          id: 'contact',
+          question: '¿Por dónde puedo conversar con el dueño del portafolio?',
+          answer:
+            'Puedes hablar directamente con Daniel William por WhatsApp (+55 81 99400-4936), escribir a danielwilliandasilva@gmail.com o conectar por LinkedIn y GitHub abajo:',
+          type: 'contact',
+        },
+      ],
+      fallbackAnswer:
+        'Puedo explicarte por qué elegir a Daniel William, enviarte su currículum en PDF o compartir sus canales de contacto directo. Elige una opción rápida para ver la respuesta.',
+    },
   },
   journey: {
     ...en.journey,
@@ -1001,6 +1153,7 @@ const es = {
   },
 };
 
+// Tradução: Italiano (it)
 const it = {
   ...en,
   metaTitle: 'Daniel William — Sviluppatore Full Stack',
@@ -1059,6 +1212,40 @@ const it = {
     educationDate: 'IN CORSO · PREVISTO DIC 2028',
     educationTitle: 'Sistemi Informativi',
   },
+  projects: {
+    ...en.projects,
+    worldsSub: 'ESPERIENZA INTERATTIVA DEI PROGETTI',
+    whatsappBot: {
+      ...en.projects.whatsappBot,
+      panelTitleTop: 'Contatto',
+      panelTitleAccent: 'diretto.',
+      statusOnline: 'online ora',
+      viewResumeBtn: 'Visualizza CV (PDF)',
+      downloadResumeBtn: 'Scarica Curriculo_Daniel_William.pdf',
+      prompts: [
+        {
+          id: 'why',
+          question: 'Perché scegliere Daniel William?',
+          answer:
+            'Daniel William unisce curiosità tecnica, dedizione e rapido apprendimento nello sviluppo Full Stack (HTML, CSS, JS, Angular, Node.js, Python, Java, Kotlin, SQL, MySQL), oltre a Docker, n8n, Power BI e Google Maps API.',
+        },
+        {
+          id: 'resume',
+          question: 'Vorrei ricevere il curriculum del proprietario del portfolio.',
+          answer:
+            'Certamente! Ecco il curriculum ufficiale di Daniel William in PDF. Puoi visualizzarlo o scaricarlo qui sotto:',
+          type: 'resume',
+        },
+        {
+          id: 'contact',
+          question: 'Dove posso parlare con il proprietario del portfolio?',
+          answer:
+            'Puoi contattare Daniel William su WhatsApp (+55 81 99400-4936), via email (danielwilliandasilva@gmail.com), LinkedIn o GitHub qui sotto:',
+          type: 'contact',
+        },
+      ],
+    },
+  },
   certificates: {
     ...en.certificates,
     sectionLabel: 'CORSI E CERTIFICATI',
@@ -1111,6 +1298,7 @@ const it = {
   },
 };
 
+// Tradução: Alemão (de)
 const de = {
   ...en,
   metaTitle: 'Daniel William — Full-Stack-Entwickler',
@@ -1169,6 +1357,40 @@ const de = {
     educationDate: 'LAUFEND · VORAUSSICHTLICH DEZ 2028',
     educationTitle: 'Wirtschaftsinformatik / Informationssysteme',
   },
+  projects: {
+    ...en.projects,
+    worldsSub: 'INTERAKTIVE PROJEKTANSICHT',
+    whatsappBot: {
+      ...en.projects.whatsappBot,
+      panelTitleTop: 'Direkter',
+      panelTitleAccent: 'Kontakt.',
+      statusOnline: 'jetzt online',
+      viewResumeBtn: 'Lebenslauf ansehen (PDF)',
+      downloadResumeBtn: 'Curriculo_Daniel_William.pdf herunterladen',
+      prompts: [
+        {
+          id: 'why',
+          question: 'Warum Daniel William wählen?',
+          answer:
+            'Daniel William verbindet Lernfreude, Einsatzbereitschaft und Full-Stack-Kenntnisse (HTML, CSS, JavaScript, Angular, Node.js, Python, Java, Kotlin, SQL, MySQL) mit Docker, n8n, Power BI und Google Maps API.',
+        },
+        {
+          id: 'resume',
+          question: 'Bitte senden Sie mir den Lebenslauf des Portfolio-Inhabers.',
+          answer:
+            'Sehr gerne! Hier ist der offizielle PDF-Lebenslauf von Daniel William zum direkten Ansehen oder Herunterladen:',
+          type: 'resume',
+        },
+        {
+          id: 'contact',
+          question: 'Wo kann ich mit dem Portfolio-Inhaber sprechen?',
+          answer:
+            'Sie erreichen Daniel William direkt über WhatsApp (+55 81 99400-4936), per E-Mail an danielwilliandasilva@gmail.com sowie über LinkedIn und GitHub:',
+          type: 'contact',
+        },
+      ],
+    },
+  },
   certificates: {
     ...en.certificates,
     sectionLabel: 'KURSE & ZERTIFIKATE',
@@ -1221,6 +1443,7 @@ const de = {
   },
 };
 
+// Tradução: Russo (ru)
 const ru = {
   ...en,
   metaTitle: 'Даниэл Уильям — Full-Stack разработчик',
@@ -1280,6 +1503,40 @@ const ru = {
     educationDate: 'В ПРОЦЕССЕ · ОЖИД. ДЕК 2028',
     educationTitle: 'Информационные системы',
   },
+  projects: {
+    ...en.projects,
+    worldsSub: 'ИНТЕРАКТИВНЫЕ ПРОЕКТЫ',
+    whatsappBot: {
+      ...en.projects.whatsappBot,
+      panelTitleTop: 'Прямой',
+      panelTitleAccent: 'диалог.',
+      statusOnline: 'в сети',
+      viewResumeBtn: 'Открыть резюме (PDF)',
+      downloadResumeBtn: 'Скачать Curriculo_Daniel_William.pdf',
+      prompts: [
+        {
+          id: 'why',
+          question: 'Почему стоит выбрать Даниэла Уильяма?',
+          answer:
+            'Даниэл Уильям сочетает техническую любознательность, ответственность и быстрое освоение технологий: HTML, CSS, JavaScript, Angular, Node.js, Python, Java, Kotlin, SQL, MySQL, Docker, n8n, Power BI и Google Maps API.',
+        },
+        {
+          id: 'resume',
+          question: 'Отправьте, пожалуйста, резюме владельца портфолио.',
+          answer:
+            'Конечно! Вот официальное резюме Даниэла Уильяма в формате PDF — вы можете открыть его или скачать по кнопкам ниже:',
+          type: 'resume',
+        },
+        {
+          id: 'contact',
+          question: 'Где можно связаться с владельцем портфолио?',
+          answer:
+            'Вы можете написать Даниэлу Уильяму в WhatsApp (+55 81 99400-4936), на почту danielwilliandasilva@gmail.com, а также через LinkedIn и GitHub ниже:',
+          type: 'contact',
+        },
+      ],
+    },
+  },
   certificates: {
     ...en.certificates,
     sectionLabel: 'КУРСЫ И СЕРТИФИКАТЫ',
@@ -1332,6 +1589,7 @@ const ru = {
   },
 };
 
+// Mapeamento final de todos os idiomas disponíveis (adicione novos códigos aqui se expandir)
 export const translations = {
   'pt-BR': ptBR,
   'pt-PT': ptPT,
@@ -1342,6 +1600,7 @@ export const translations = {
   ru,
 };
 
+// Retorna o pacote de textos do idioma escolhido (ou pt-BR como padrão caso não exista)
 export function getTranslation(lang) {
   return translations[lang] || ptBR;
 }

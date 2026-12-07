@@ -12,10 +12,11 @@ export function useMediaQuery(query) {
   return matches;
 }
 
+// Hook que calcula o horário local exibido no rodapé (troque o timeZone se mudar de região)
 export function useLocalTime() {
   const format = () =>
     new Intl.DateTimeFormat('pt-BR', {
-      timeZone: 'America/Recife',
+      timeZone: 'America/Recife', // Fuso horário de Recife/Olinda (BRT)
       hour: '2-digit',
       minute: '2-digit',
       hour12: false,

@@ -47,6 +47,7 @@ export default function ResumeModal({ open, onClose, t }) {
           </button>
         </div>
 
+        {/* Cabeçalho com a foto e título do currículo (foto e textos em src/data.js e src/i18n.js -> resumeModal) */}
         <div className="resume-identity-bar">
           <img
             className="resume-avatar"
@@ -61,6 +62,7 @@ export default function ResumeModal({ open, onClose, t }) {
           </div>
         </div>
 
+        {/* Botões de download e abertura do PDF em nova aba (caminhos configurados em src/data.js) */}
         <div className="resume-actions-bar">
           <a
             className="button button-primary"
@@ -82,6 +84,7 @@ export default function ResumeModal({ open, onClose, t }) {
           </a>
         </div>
 
+        {/* Visualizador embutido do currículo em PDF (sem barra de impressão) */}
         <div className="resume-pdf-frame">
           <iframe
             src={`${profile.resume}#toolbar=0&navpanes=0&scrollbar=1`}

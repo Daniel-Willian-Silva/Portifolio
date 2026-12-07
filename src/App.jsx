@@ -25,6 +25,7 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [resumeOpen, setResumeOpen] = useState(false);
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  // Tema padrão salvo no navegador ('silver' = prata, 'orange' = laranja). Se mudar a chave, atualize também em index.html.
   const [accent, setAccent] = useState(() => {
     try {
       return localStorage.getItem('daniel-theme') === 'orange' ? 'orange' : 'silver';
@@ -32,6 +33,7 @@ export default function App() {
       return 'silver';
     }
   });
+  // Idioma inicial do site ('pt-BR' por padrão; opções listadas em LANGUAGES no arquivo src/i18n.js)
   const [lang, setLang] = useState(() => {
     try {
       const saved = localStorage.getItem('daniel-lang');
@@ -61,19 +63,22 @@ export default function App() {
     document.documentElement.dataset.accent = accent;
     document.documentElement.dataset.theme = accent;
     try {
+      // Salva o tema escolhido no navegador do visitante
       localStorage.setItem('daniel-theme', accent);
     } catch {
-      /* Storage can be disabled in private browsers. */
+      /* Storage pode estar desativado em abas anônimas/privadas. */
     }
   }, [accent]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    // Atualiza o título da aba do navegador conforme o idioma selecionado (configurado em src/i18n.js -> metaTitle)
     document.title = t.metaTitle;
     try {
+      // Salva o idioma escolhido no navegador do visitante
       localStorage.setItem('daniel-lang', lang);
     } catch {
-      /* Storage can be disabled in private browsers. */
+      /* Storage pode estar desativado em abas anônimas/privadas. */
     }
   }, [lang, t.metaTitle]);
 
@@ -179,7 +184,7 @@ export default function App() {
             <Hero accent={accent} reducedMotion={reducedMotion} t={t} />
             <About t={t} />
             <Experiment accent={accent} reducedMotion={reducedMotion} t={t} />
-            <Projects t={t} />
+            <Projects t={t} onOpenResume={() => setResumeOpen(true)} />
             <Timeline t={t} onOpenResume={() => setResumeOpen(true)} />
             <Skills t={t} />
             <Certificates t={t} />

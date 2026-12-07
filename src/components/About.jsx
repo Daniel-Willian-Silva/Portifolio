@@ -9,6 +9,7 @@ export default function About({ t }) {
       <div className="about-intro" data-reveal>
         <div className="about-identity">
           <SectionLabel number="01">{t.about.sectionLabel}</SectionLabel>
+          {/* Cartão da fotografia de perfil (imagem e nome configurados em src/data.js -> profile) */}
           <div className="profile-portrait-card">
             <div className="profile-portrait-frame">
               <img
@@ -35,6 +36,7 @@ export default function About({ t }) {
           </div>
         </div>
 
+        {/* Textos "Sobre mim" e estatísticas abaixo são editados em src/i18n.js -> about */}
         <div className="about-copy">
           <h2 id="about-title">
             {t.about.headingTop}
@@ -46,6 +48,7 @@ export default function About({ t }) {
               <p key={index}>{paragraph}</p>
             ))}
           </div>
+          {/* Âncora que leva à seção Trajetória (#journey) */}
           <a className="inline-link" href="#journey">
             {t.about.journeyLink} <ArrowUpRight size={16} />
           </a>

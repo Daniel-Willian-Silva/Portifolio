@@ -13,6 +13,8 @@ import {
 import { certificates } from '../data';
 import { SectionLabel } from './UI';
 
+// Ordem dos botões de filtro por área (os nomes exibidos ficam em src/i18n.js -> certificates.categories).
+// Os dados de cada certificado ficam em src/data.js -> certificates.
 const CATEGORY_ORDER = [
   'all',
   'events',
@@ -110,6 +112,7 @@ export default function Certificates({ t }) {
   const [category, setCategory] = useState('all');
   const [selectedCert, setSelectedCert] = useState(null);
 
+  // Ordena automaticamente os certificados do mais recente para o mais antigo (campo sortKey em src/data.js)
   const sorted = useMemo(
     () =>
       [...certificates]
@@ -173,6 +176,7 @@ export default function Certificates({ t }) {
               </span>
             </div>
 
+            {/* Pré-visualização automática caso você tenha adicionado o arquivo (PDF ou imagem) em src/data.js */}
             {cert.file && (
               <div className="certificate-thumb">
                 {cert.fileType === 'image' ? (
@@ -207,6 +211,7 @@ export default function Certificates({ t }) {
                 )}
               </div>
 
+              {/* Exibe observação extra para cursos vinculados à formação na UPinfor */}
               {cert.association === 'upinfor' && (
                 <p className="certificate-association">{t.certificates.linkedUpinfor}</p>
               )}

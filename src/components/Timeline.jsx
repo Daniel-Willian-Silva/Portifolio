@@ -13,6 +13,7 @@ export default function Timeline({ t, onOpenResume }) {
           <span className="text-muted">{t.journey.headingMuted}</span>
         </h2>
         <p>{t.journey.copy}</p>
+        {/* Botões para abrir ou baixar o currículo em PDF (caminho em src/data.js -> profile.resume) */}
         <div className="journey-resume-actions">
           <button type="button" className="inline-link" onClick={onOpenResume}>
             <FileText size={16} aria-hidden="true" />
@@ -42,12 +43,14 @@ export default function Timeline({ t, onOpenResume }) {
           <span />
         </div>
 
+        {/* Bloco da experiência profissional (empresa UPinfor — edite título e pontos em src/i18n.js -> journey) */}
         <article className="timeline-item" data-reveal>
           <span className="timeline-point" />
           <div className="timeline-date mono">
             UPINFOR<span>{t.journey.experienceTag}</span>
           </div>
           <div className="timeline-company">
+            {/* Sigla exibida no emblema da empresa */}
             <span className="company-icon">
               UP<span>in</span>
             </span>
@@ -61,6 +64,7 @@ export default function Timeline({ t, onOpenResume }) {
               <li key={point}>{point}</li>
             ))}
           </ul>
+          {/* Etiquetas de destaque da experiência profissional */}
           <div className="tech-tags">
             <span>Microsoft Office</span>
             <span>Didática</span>
@@ -69,6 +73,7 @@ export default function Timeline({ t, onOpenResume }) {
           </div>
         </article>
 
+        {/* Bloco da formação acadêmica (UNINASSAU / Sistemas de Informação — textos em src/i18n.js -> journey) */}
         <article className="timeline-item" data-reveal>
           <span className="timeline-point" />
           <div className="timeline-date mono">
